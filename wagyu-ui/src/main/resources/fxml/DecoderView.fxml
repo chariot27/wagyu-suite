@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- DecoderView — multi-level chained encode/decode -->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.wagyu.ui.controllers.DecoderController"
+            style="-fx-background-color:#0d0f14;">
+
+    <center>
+        <SplitPane dividerPositions="0.5" orientation="VERTICAL">
+
+            <!-- INPUT panel -->
+            <VBox minHeight="80">
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Input" styleClass="heading"/>
+                    <Separator/>
+                    <Label text="Type:"/>
+                    <ComboBox fx:id="inputType" prefWidth="180"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Encode ▼"  onAction="#encode"     styleClass="btn-primary" prefWidth="95"/>
+                    <Button text="Decode ▲"  onAction="#decode"     styleClass="btn-success" prefWidth="95"/>
+                    <Button text="Hash (MD5)"    onAction="#hashMd5"    style="-fx-font-size:11px;" prefWidth="90"/>
+                    <Button text="Hash (SHA-256)" onAction="#hashSha256" style="-fx-font-size:11px;" prefWidth="105"/>
+                    <Button text="Hex Dump"   onAction="#hexDump"    style="-fx-font-size:11px;" prefWidth="80"/>
+                    <Separator/>
+                    <Button text="Clear" onAction="#clear" prefWidth="60" style="-fx-font-size:11px;"/>
+                </HBox>
+                <TextArea fx:id="inputText" styleClass="code-editor" wrapText="true"
+                          VBox.vgrow="ALWAYS"
+                          promptText="Paste encoded / raw text here…"/>
+            </VBox>
+
+            <!-- OUTPUT panel -->
+            <VBox minHeight="80">
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Output" styleClass="heading"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Copy" onAction="#copyOutput" style="-fx-font-size:11px;" prefWidth="60"/>
+                    <Button text="↑ Send to Input" onAction="#sendOutputToInput"
+                            style="-fx-font-size:11px;" prefWidth="120"/>
+                </HBox>
+                <TextArea fx:id="outputText" editable="false" styleClass="code-editor"
+                          wrapText="true" VBox.vgrow="ALWAYS"
+                          promptText="Decoded / encoded output will appear here…"/>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+</BorderPane>

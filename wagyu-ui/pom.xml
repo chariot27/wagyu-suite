@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wagyu</groupId>
+        <artifactId>wagyu-suite</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wagyu-ui</artifactId>
+    <packaging>jar</packaging>
+
+    <name>Wagyu UI</name>
+    <description>JavaFX desktop interface for Wagyu Suite</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.wagyu</groupId>
+            <artifactId>wagyu-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wagyu</groupId>
+            <artifactId>wagyu-proxy</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wagyu</groupId>
+            <artifactId>wagyu-repeater</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wagyu</groupId>
+            <artifactId>wagyu-intruder</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wagyu</groupId>
+            <artifactId>wagyu-scanner</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.wagyu</groupId>
+            <artifactId>wagyu-collaborator</artifactId>
+        </dependency>
+
+        <!-- JavaFX -->
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+            <version>21.0.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+            <version>21.0.2</version>
+        </dependency>
+
+        <!-- Spring Boot -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+            <version>${spring-boot.version}</version>
+        </dependency>
+
+        <!-- Testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-maven-plugin</artifactId>
+                <version>0.0.8</version>
+                <configuration>
+                    <mainClass>com.wagyu.ui.WagyuUIApplication</mainClass>
+                    <options>
+                        <option>--add-opens</option>
+                        <option>javafx.fxml/javafx.fxml=ALL-UNNAMED</option>
+                        <option>--add-opens</option>
+                        <option>javafx.graphics/com.sun.javafx.application=ALL-UNNAMED</option>
+                        <option>--add-opens</option>
+                        <option>java.base/java.lang=ALL-UNNAMED</option>
+                        <option>--add-opens</option>
+                        <option>java.base/java.lang.reflect=ALL-UNNAMED</option>
+                        <option>--add-opens</option>
+                        <option>java.base/java.util=ALL-UNNAMED</option>
+                        <option>--add-opens</option>
+                        <option>java.desktop/java.beans=ALL-UNNAMED</option>
+                    </options>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

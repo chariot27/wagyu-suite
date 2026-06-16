@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- CollaboratorView — Out-of-band interaction server -->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.wagyu.ui.controllers.CollaboratorController"
+            style="-fx-background-color:#0d0f14;">
+
+    <!-- ── TOP: Server controls ── -->
+    <top>
+        <VBox>
+            <HBox styleClass="tool-bar" spacing="10" alignment="CENTER_LEFT">
+                <Button text="▶  Start Server" onAction="#startServer"
+                        styleClass="btn-success" prefWidth="120"/>
+                <Button text="■  Stop Server"  onAction="#stopServer"
+                        styleClass="btn-danger"  prefWidth="120"/>
+                <Separator/>
+                <Button text="⚡ Generate Payload" onAction="#generatePayload"
+                        styleClass="btn-primary" prefWidth="150"/>
+                <TextField fx:id="payloadField" prefWidth="430" editable="false"
+                           style="-fx-font-family: monospace;"/>
+                <Button text="Copy" onAction="#copyPayload" prefWidth="60"/>
+                <Separator/>
+                <Button text="🔄 Poll" onAction="#pollInteractions" prefWidth="70"/>
+                <Button text="Clear" onAction="#clearInteractions"  prefWidth="65"/>
+            </HBox>
+            <!-- Server info row -->
+            <HBox spacing="14" alignment="CENTER_LEFT"
+                  style="-fx-padding:5 14; -fx-background-color:#0a0c11;
+                         -fx-border-color:transparent transparent #2e3650 transparent;
+                         -fx-border-width:0 0 1 0;">
+                <Label fx:id="serverStatus" text="Server: Stopped"
+                       style="-fx-text-fill:#e74c3c; -fx-font-weight:bold;"/>
+                <Separator/>
+                <Label text="Listen address:"/>
+                <Label fx:id="serverAddress" text="—"
+                       style="-fx-text-fill:#3ddc84; -fx-font-family:monospace;"/>
+                <Separator/>
+                <Label text="DNS Port:"/>
+                <Label fx:id="dnsPort" text="5399"
+                       style="-fx-text-fill:#8892b0; -fx-font-family:monospace;"/>
+                <Label text="HTTP Port:"/>
+                <Label fx:id="httpPort" text="8888"
+                       style="-fx-text-fill:#8892b0; -fx-font-family:monospace;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="interactionCount" text="0 interactions"
+                       style="-fx-text-fill:#e8512a; -fx-font-weight:bold;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ── CENTER: Interactions table + detail ── -->
+    <center>
+        <SplitPane dividerPositions="0.6" orientation="VERTICAL">
+
+            <!-- Interactions table -->
+            <VBox>
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Interactions" styleClass="heading"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="interactionFilter" prefWidth="120" style="-fx-font-size:11px;"/>
+                    <Button text="Export…" onAction="#exportInteractions" style="-fx-font-size:11px;"/>
+                </HBox>
+                <TableView fx:id="interactionsTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colType"      text="Type"      prefWidth="80"/>
+                        <TableColumn fx:id="colTime"      text="Time"      prefWidth="150"/>
+                        <TableColumn fx:id="colFrom"      text="From IP"   prefWidth="140"/>
+                        <TableColumn fx:id="colPayload"   text="Payload"   prefWidth="220"/>
+                        <TableColumn fx:id="colData"      text="Raw Data"  prefWidth="400"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Interaction detail -->
+            <VBox minHeight="80">
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Interaction Detail" styleClass="heading"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Copy Raw" onAction="#copyInteractionRaw" style="-fx-font-size:11px;"/>
+                </HBox>
+                <TextArea fx:id="interactionDetail" editable="false"
+                          styleClass="code-editor" wrapText="true" VBox.vgrow="ALWAYS"
+                          promptText="Select an interaction to view details…"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+</BorderPane>
