@@ -21,10 +21,15 @@ Thumbs.db
 # Logs
 *.log
 logs/
+.dev-logs/
 
 # Database
 *.db
 *.sqlite
+
+# JavaFX SDK (managed by Maven)
+javafx-sdk.zip
+javafx-sdk/
 
 # Certificates
 *.p12

@@ -33,14 +33,7 @@
             <groupId>com.wagyu</groupId>
             <artifactId>wagyu-intruder</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.wagyu</groupId>
-            <artifactId>wagyu-scanner</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.wagyu</groupId>
-            <artifactId>wagyu-collaborator</artifactId>
-        </dependency>
+
 
         <!-- JavaFX -->
         <dependency>

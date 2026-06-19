@@ -140,7 +140,7 @@ public class RepeaterController {
         String[] parts = raw.split("\n\n", 2);
         String headPart = parts[0];
         if (parts.length > 1) {
-            body = parts[1].getBytes();
+            body = parts[1].getBytes(java.nio.charset.StandardCharsets.UTF_8);
         }
         
         String[] lines = headPart.split("\n");

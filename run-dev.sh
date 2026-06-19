@@ -27,7 +27,7 @@ EOF
 if [ ! -f "$SCRIPT_DIR/wagyu-ui/target/classes/com/wagyu/ui/WagyuUIApplication.class" ]; then
     echo "Compilando projeto..."
     cd "$SCRIPT_DIR"
-    mvn compile --no-transfer-progress -q
+    mvn install -DskipTests --no-transfer-progress -q
 fi
 
 # ── Subir Wagyu Suite UI ────────────────────────────────────
@@ -42,16 +42,28 @@ mvn org.openjfx:javafx-maven-plugin:0.0.8:run --no-transfer-progress \
 WAGYU_PID=$!
 echo "Wagyu iniciado com PID: $WAGYU_PID"
 
-# ── Subir Firefox ───────────────────────────────────────────
-echo "Iniciando Firefox com perfil temporário..."
-firefox --no-remote --profile "$FF_PROFILE_DIR" "http://bancocn.com/login.php" &
-FF_PID=$!
+# ── Subir Browser (Google Chrome Embutido) ──────────────────
+echo "Iniciando Google Chrome com perfil temporário para testes..."
+CHROME_PROFILE_DIR="/tmp/wagyu-chrome-profile"
+rm -rf "$CHROME_PROFILE_DIR"
+mkdir -p "$CHROME_PROFILE_DIR"
+
+google-chrome \
+    --user-data-dir="$CHROME_PROFILE_DIR" \
+    --proxy-server="http://127.0.0.1:$PROXY_PORT" \
+    --ignore-certificate-errors \
+    --ignore-certificate-errors-spki-list \
+    --no-first-run \
+    --no-default-browser-check \
+    --disable-web-security \
+    "http://github.com" &
+BROWSER_PID=$!
 
 echo "=================================================="
-echo "Wagyu Suite e Firefox iniciados."
-echo "Feche o Wagyu ou o Firefox para encerrar o script."
+echo "Wagyu Suite e Chrome iniciados."
+echo "Feche o Wagyu ou o Chrome para encerrar o script."
 echo "=================================================="
 
 # ── Aguardar processos ──────────────────────────────────────
 wait $WAGYU_PID
-wait $FF_PID
+wait $BROWSER_PID

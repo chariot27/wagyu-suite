@@ -1,0 +1,149 @@
+/* Premium Dracula at Night Theme */
+.root {
+    -fx-base: #282a36;
+    -fx-background: #1e1f29;
+    -fx-control-inner-background: #282a36;
+    -fx-control-inner-background-alt: #1e1f29;
+    -fx-accent: #ff79c6;
+    -fx-focus-color: #bd93f9;
+    -fx-faint-focus-color: #bd93f944;
+    -fx-text-base-color: #f8f8f2;
+    -fx-text-background-color: #f8f8f2;
+    -fx-text-fill: #f8f8f2;
+    -fx-selection-bar: #44475a;
+    -fx-selection-bar-non-focused: #44475a;
+    -fx-font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.label {
+    -fx-text-fill: #f8f8f2;
+}
+
+.button, .toggle-button {
+    -fx-background-color: linear-gradient(to bottom, #44475a, #383a4a);
+    -fx-text-fill: #f8f8f2;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: #6272a4;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 4, 0, 0, 2);
+}
+
+.button .label, .toggle-button .label {
+    -fx-text-fill: #f8f8f2;
+    -fx-font-weight: bold;
+}
+
+.button:hover, .toggle-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #6272a4, #44475a);
+    -fx-border-color: #bd93f9;
+}
+
+.button:pressed, .toggle-button:selected {
+    -fx-background-color: #ff79c6;
+    -fx-border-color: #ff79c6;
+    -fx-text-fill: #1e1f29;
+    -fx-effect: dropshadow(three-pass-box, rgba(255,121,198,0.5), 8, 0, 0, 0);
+}
+
+.button:pressed .label, .toggle-button:selected .label {
+    -fx-text-fill: #1e1f29;
+}
+
+.check-box {
+    -fx-text-fill: #f8f8f2;
+}
+
+.check-box .box {
+    -fx-background-color: #1e1f29;
+    -fx-border-color: #6272a4;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #50fa7b;
+}
+
+.text-field, .text-area {
+    -fx-background-color: #1e1f29;
+    -fx-border-color: #44475a;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #f8f8f2;
+    -fx-prompt-text-fill: #6272a4;
+    -fx-padding: 6 10;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #bd93f9;
+    -fx-effect: dropshadow(three-pass-box, rgba(189,147,249,0.5), 6, 0, 0, 0);
+}
+
+.table-view {
+    -fx-background-color: #1e1f29;
+    -fx-border-color: #44475a;
+}
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #282a36, #1e1f29);
+    -fx-border-color: transparent transparent #44475a transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #8be9fd;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: #1e1f29;
+    -fx-border-color: transparent transparent #282a36 transparent;
+}
+.table-row-cell:odd {
+    -fx-background-color: #282a36;
+}
+.table-row-cell:selected {
+    -fx-background-color: #44475a;
+    -fx-text-fill: #f8f8f2;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: #44475a;
+    -fx-padding: 0 1px;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #1e1f29;
+}
+.tab-pane .tab {
+    -fx-background-color: #282a36;
+    -fx-border-color: #44475a #44475a transparent #44475a;
+    -fx-border-radius: 6px 6px 0 0;
+    -fx-background-radius: 6px 6px 0 0;
+    -fx-padding: 4 12;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #44475a;
+    -fx-border-color: #bd93f9 #bd93f9 transparent #bd93f9;
+    -fx-border-width: 2px 2px 0 2px;
+}
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #f8f8f2;
+    -fx-font-weight: bold;
+}
+
+.combo-box {
+    -fx-background-color: #1e1f29;
+    -fx-border-color: #44475a;
+    -fx-border-radius: 4px;
+    -fx-text-fill: #f8f8f2;
+}
+.combo-box .list-view {
+    -fx-background-color: #282a36;
+    -fx-border-color: #44475a;
+}
+.combo-box .list-cell {
+    -fx-text-fill: #f8f8f2;
+}
+.combo-box .list-cell:hover {
+    -fx-background-color: #44475a;
+}

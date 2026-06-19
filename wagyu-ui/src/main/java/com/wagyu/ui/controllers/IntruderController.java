@@ -29,6 +29,7 @@ public class IntruderController {
     @FXML private TextArea payloadSet1;
     @FXML private TextArea payloadSet2;
     @FXML private TableView<AttackResult> resultsTable;
+    @FXML private javafx.scene.layout.HBox progressRow;
 
     @Autowired private IntruderEngine intruderEngine;
 
@@ -65,6 +66,8 @@ public class IntruderController {
                 .threadCount(Integer.parseInt(threadCount.getText()))
                 .build();
 
+        progressRow.setVisible(true);
+        progressRow.setManaged(true);
         progressBar.setProgress(0);
         progressLabel.setText("Starting...");
 

@@ -4,85 +4,90 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.wagyu.ui.controllers.ProxyController"
-      style="-fx-background-color:#ffffff;">
+      >
 
     <!-- ═══ INTERCEPT BANNER (oculto por padrão) ═══ -->
     <HBox fx:id="interceptBanner"
           alignment="CENTER_LEFT" spacing="14"
           visible="false" managed="false"
-          style="-fx-background-color:#fff3cd;
-                 -fx-border-color:#ffeeba;
+          style="
+                 
                  -fx-border-width:0 0 1 4;
                  -fx-padding:10 16;">
 
         <Label text="⚠  INTERCEPTED"
-               style="-fx-text-fill:#856404; -fx-font-weight:bold; -fx-font-size:14px;"/>
+               style=" -fx-font-weight:bold; -fx-font-size:14px;"/>
         <Label fx:id="interceptedUrl" text="" HBox.hgrow="ALWAYS"
-               style="-fx-text-fill:#856404; -fx-font-size:13px;"/>
+               style=" -fx-font-size:13px;"/>
 
         <Button onAction="#forwardIntercepted"
-                prefWidth="110" prefHeight="30"
-                style="-fx-background-color:#28a745; -fx-border-color:#218838;
+                style=" 
                        -fx-border-width:1; -fx-border-radius:4;
                        -fx-background-radius:4; -fx-cursor:hand;">
             <graphic><Label text="▶  Forward"
-                            style="-fx-text-fill:white; -fx-font-weight:bold; -fx-font-size:12px;"/></graphic>
+                            style=" -fx-font-weight:bold; -fx-font-size:12px;"/></graphic>
+        </Button>
+        <Button onAction="#forwardAllIntercepted"
+                style=" 
+                       -fx-border-width:1; -fx-border-radius:4;
+                       -fx-background-radius:4; -fx-cursor:hand;">
+            <graphic><Label text="▶▶ Forward All"
+                            style=" -fx-font-weight:bold; -fx-font-size:12px;"/></graphic>
         </Button>
         <Button onAction="#dropIntercepted"
-                prefWidth="110" prefHeight="30"
-                style="-fx-background-color:#dc3545; -fx-border-color:#c82333;
+                style=" 
                        -fx-border-width:1; -fx-border-radius:4;
                        -fx-background-radius:4; -fx-cursor:hand;">
             <graphic><Label text="✕  Drop"
-                            style="-fx-text-fill:white; -fx-font-weight:bold; -fx-font-size:12px;"/></graphic>
+                            style=" -fx-font-weight:bold; -fx-font-size:12px;"/></graphic>
         </Button>
     </HBox>
 
     <!-- ═══ BODY: History + Request/Response ═══ -->
     <SplitPane dividerPositions="0.30" VBox.vgrow="ALWAYS"
-               style="-fx-background-color:#ffffff;">
+               >
 
         <!-- ── LEFT: History ── -->
-        <VBox style="-fx-background-color:#ffffff;
-                     -fx-border-color:transparent #dee2e6 transparent transparent;
+        <VBox style="
+                     
                      -fx-border-width:0 1 0 0; -fx-min-width:200;">
 
             <!-- Header -->
             <HBox alignment="CENTER_LEFT" spacing="8"
-                  style="-fx-background-color:#f8f9fa;
-                         -fx-border-color:transparent transparent #dee2e6 transparent;
+                  style="
+                         
                          -fx-border-width:0 0 1 0; -fx-padding:7 14;">
                 <Label text="HISTORY"
-                       style="-fx-text-fill:#495057; -fx-font-weight:bold; -fx-font-size:12px;"/>
+                       style=" -fx-font-weight:bold; -fx-font-size:12px;"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Label fx:id="histCount" text="0 req"
-                       style="-fx-background-color:#e9ecef; -fx-text-fill:#495057;
-                              -fx-border-color:#ced4da; -fx-border-radius:8;
+                       style=" 
+                               -fx-border-radius:8;
                               -fx-font-weight:bold; -fx-font-size:10px;
                               -fx-padding:2 7; -fx-background-radius:8;"/>
             </HBox>
 
             <!-- Filter -->
             <HBox spacing="6" alignment="CENTER_LEFT"
-                  style="-fx-padding:6 10; -fx-background-color:#ffffff;">
+                  style="-fx-padding:6 10; ">
                 <TextField fx:id="histFilter" promptText="Filter host / path…"
                            HBox.hgrow="ALWAYS" prefHeight="28"
-                           style="-fx-background-color:#ffffff; -fx-text-fill:#212529;
+                           style=" 
                                   -fx-prompt-text-fill:#6c757d;
-                                  -fx-border-color:#ced4da; -fx-border-width:1;
+                                   -fx-border-width:1;
                                   -fx-border-radius:4; -fx-background-radius:4;
                                   -fx-font-size:12px; -fx-padding:3 8;"/>
-                <Button onAction="#clearHistory" prefHeight="28"
-                        style="-fx-background-color:#f8f9fa; -fx-border-color:#ced4da;
+                <Button onAction="#clearHistory"
+                        style=" 
                                -fx-border-width:1; -fx-border-radius:4; -fx-background-radius:4;
                                -fx-padding:0 10; -fx-cursor:hand;">
-                    <graphic><Label text="Clear" style="-fx-text-fill:#495057; -fx-font-size:12px;"/></graphic>
+                    <graphic><Label text="Clear" style=" -fx-font-size:12px;"/></graphic>
                 </Button>
             </HBox>
 
             <!-- History Table -->
             <TableView fx:id="historyTable" VBox.vgrow="ALWAYS"
-                       style="-fx-background-color:#ffffff; -fx-border-color:transparent;">
+                       >
                 <columns>
                     <TableColumn fx:id="colMethod" text="MTD" prefWidth="46" minWidth="44"/>
                     <TableColumn fx:id="colStatus" text="STS" prefWidth="42" minWidth="38"/>
@@ -92,79 +97,79 @@
                 </columns>
                 <placeholder>
                     <Label text="No requests yet"
-                           style="-fx-text-fill:#6c757d; -fx-font-size:13px;"/>
+                           style=" -fx-font-size:13px;"/>
                 </placeholder>
             </TableView>
 
             <!-- Send to Repeater -->
             <HBox alignment="CENTER" spacing="6"
-                  style="-fx-padding:8 10; -fx-background-color:#f8f9fa;
-                         -fx-border-color:#dee2e6 transparent transparent transparent;
+                  style="-fx-padding:8 10; 
+                         
                          -fx-border-width:1 0 0 0;">
                 <Button onAction="#sendToRepeater" HBox.hgrow="ALWAYS"
-                        maxWidth="1.7976931348623157E308" prefHeight="30"
-                        style="-fx-background-color:#0056b3; -fx-border-color:#004085;
+                        maxWidth="1.7976931348623157E308"
+                        style=" 
                                -fx-border-width:1; -fx-border-radius:4; -fx-background-radius:4;
                                -fx-cursor:hand;">
                     <graphic><Label text="→ Send to Repeater"
-                                    style="-fx-text-fill:white; -fx-font-weight:bold; -fx-font-size:12px;"/></graphic>
+                                    style=" -fx-font-weight:bold; -fx-font-size:12px;"/></graphic>
                 </Button>
             </HBox>
         </VBox>
 
         <!-- ── RIGHT: Request / Response ── -->
         <SplitPane dividerPositions="0.50" orientation="VERTICAL"
-                   style="-fx-background-color:#ffffff;">
+                   >
 
             <!-- REQUEST -->
-            <VBox style="-fx-background-color:#ffffff;">
+            <VBox >
                 <HBox alignment="CENTER_LEFT" spacing="8"
-                      style="-fx-background-color:#f8f9fa;
-                             -fx-border-color:transparent transparent #dee2e6 transparent;
+                      style="
+                             
                              -fx-border-width:0 0 1 0; -fx-padding:6 14;">
                     <Label text="REQUEST"
-                           style="-fx-text-fill:#495057; -fx-font-weight:bold; -fx-font-size:12px;"/>
+                           style=" -fx-font-weight:bold; -fx-font-size:12px;"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Button onAction="#copyRequest" prefHeight="26"
-                            style="-fx-background-color:#ffffff; -fx-border-color:#ced4da;
+                    <Button onAction="#copyRequest"
+                            style=" 
                                    -fx-border-width:1; -fx-border-radius:4; -fx-background-radius:4;
                                    -fx-padding:0 10; -fx-cursor:hand;">
-                        <graphic><Label text="Copy" style="-fx-text-fill:#495057; -fx-font-size:11px;"/></graphic>
+                        <graphic><Label text="Copy" style=" -fx-font-size:11px;"/></graphic>
                     </Button>
                 </HBox>
                 <TextArea fx:id="requestEditor"
                           promptText="Select a request from the list ←"
                           wrapText="false" VBox.vgrow="ALWAYS"
-                          style="-fx-background-color:#ffffff; -fx-text-fill:#212529;
-                                 -fx-border-color:transparent;
+                          style=" 
+                                 
                                  -fx-font-family:'Consolas','Monospace'; -fx-font-size:13px;"/>
             </VBox>
 
             <!-- RESPONSE -->
-            <VBox style="-fx-background-color:#ffffff;">
+            <VBox >
                 <HBox alignment="CENTER_LEFT" spacing="10"
-                      style="-fx-background-color:#f8f9fa;
-                             -fx-border-color:transparent transparent #dee2e6 transparent;
+                      style="
+                             
                              -fx-border-width:0 0 1 0; -fx-padding:6 14;">
                     <Label text="RESPONSE"
-                           style="-fx-text-fill:#495057; -fx-font-weight:bold; -fx-font-size:12px;"/>
+                           style=" -fx-font-weight:bold; -fx-font-size:12px;"/>
                     <Label fx:id="respStatusBadge" text=""
                            style="-fx-font-weight:bold; -fx-font-size:12px;"/>
                     <Label fx:id="respTimeBadge" text=""
-                           style="-fx-text-fill:#6c757d; -fx-font-size:12px;"/>
+                           style=" -fx-font-size:12px;"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Button onAction="#copyResponse" prefHeight="26"
-                            style="-fx-background-color:#ffffff; -fx-border-color:#ced4da;
+                    <Button onAction="#copyResponse"
+                            style=" 
                                    -fx-border-width:1; -fx-border-radius:4; -fx-background-radius:4;
                                    -fx-padding:0 10; -fx-cursor:hand;">
-                        <graphic><Label text="Copy" style="-fx-text-fill:#495057; -fx-font-size:11px;"/></graphic>
+                        <graphic><Label text="Copy" style=" -fx-font-size:11px;"/></graphic>
                     </Button>
                 </HBox>
                 <TextArea fx:id="responseViewer"
                           promptText="Response will appear here…"
                           editable="false" wrapText="false" VBox.vgrow="ALWAYS"
-                          style="-fx-background-color:#ffffff; -fx-text-fill:#212529;
-                                 -fx-border-color:transparent;
+                          style=" 
+                                 
                                  -fx-font-family:'Consolas','Monospace'; -fx-font-size:13px;"/>
             </VBox>
         </SplitPane>

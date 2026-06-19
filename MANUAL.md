@@ -89,7 +89,9 @@ curl -x http://127.0.0.1:8081 http://bancocn.com/
 ```
 
 > [!TIP]
-> Para HTTPS sem erros de certificado, importe o CA do Wagyu no browser. O certificado fica em `wagyu-core/target/classes/certs/wagyu-ca.crt`.
+> Para acessar sites HTTPS (como o GitHub ou Cloudflare) sem erros de `Software is Preventing Firefox From Safely Connecting`, você precisa confiar no certificado CA do Wagyu.
+> **Com o proxy ativo no browser, digite na barra de endereços:** `http://wagyu/`
+> O navegador fará o download do certificado. Marque a opção "Trust this CA to identify websites" (Confiar nesta CA para identificar sites) e clique em OK.
 
 ---
 
@@ -237,4 +239,9 @@ O Banner de Interceptação sumiu da tela mas o navegador continua travado (Load
 - **Solução:** Na versão `1.0.0-SNAPSHOT` isso está corrigido. Mas caso ocorra, basta desmarcar e marcar o checkbox **☑ INTERCEPT** para que a fila libere todas as pendências não tratadas.
 
 ### Requisições Presas ("Loading") sem botão
-Significa que uma requisição AJAX travou no fundo e você não notou. Olhe se o cabeçalho amarelo `⚠ INTERCEPTED` possui um contador pendente como `[3 pendentes]`. Clique em `Forward` até esvaziar.
+Significa que uma requisição AJAX travou no fundo e você não notou. Olhe se o cabeçalho amarelo `⚠ INTERCEPTED` possui um contador pendente como `[3 pendentes]`. Clique em `▶▶ Forward All` para esvaziar a fila instantaneamente.
+
+### Erro "Incompatible browser extension or network configuration" no Cloudflare
+Páginas com forte proteção WAF e verificação de bots baseada em JavaScript (como Cloudflare Turnstile) bloqueiam o acesso.
+**Motivo:** O Wagyu usa a classe `HttpURLConnection` do Java para realizar os repasses HTTP. A assinatura de cliente (fingerprint TLS/JA3, ciphers, ordem de headers) do Java é notoriamente diferente de um navegador real, o que alerta imediatamente sistemas Anti-Bot e WAFs como o Cloudflare. Isso não é um defeito da interceptação do proxy, mas sim uma limitação técnica do cliente HTTP padrão utilizado pela JVM do Java.
+**Solução:** Se precisar interagir ativamente com páginas protegidas pelo Cloudflare, precisará configurar regras específicas de bypass, ou o próprio tráfego terá de ser direcionado para domínios secundários e desprotegidos caso disponíveis. A interface de UI ainda registrará a resposta 403 Forbidden lançada pelo Cloudflare perfeitamente em UTF-8!

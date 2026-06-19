@@ -28,17 +28,7 @@ public class InterceptManager {
     public enum Decision { FORWARD, INTERCEPT, DROP }
 
     public InterceptManager() {
-        rules.add(InterceptRule.builder()
-                .name("bancocn.com target")
-                .enabled(true)
-                .description("Intercept all requests to bancocn.com")
-                .matcher(t -> {
-                    if (t.getRequest() == null || t.getRequest().getMethod() == null) return false;
-                    String uri = t.getRequest().getMethod().getUri();
-                    return uri != null && uri.toLowerCase().contains("bancocn.com");
-                })
-                .build());
-
+        // Default rule: intercept all requests when intercept mode is active
         rules.add(InterceptRule.builder()
                 .name("Default — all requests")
                 .enabled(true)
@@ -60,11 +50,6 @@ public class InterceptManager {
 
     public Decision decide(ProxyTransaction transaction) {
         if (!interceptEnabled) return Decision.FORWARD;
-
-        if (isBancoCnRequest(transaction)) {
-            logger.info("bancocn.com request intercepted: {}", safeUri(transaction));
-            return Decision.INTERCEPT;
-        }
 
         for (InterceptRule rule : rules) {
             if (rule.isEnabled() && rule.matches(transaction)) {
@@ -90,6 +75,13 @@ public class InterceptManager {
         dropActions.remove(transaction);
         if (action != null) {
             action.run();
+        }
+    }
+
+    public void forwardAll() {
+        List<ProxyTransaction> all = new ArrayList<>(interceptedQueue);
+        for (ProxyTransaction t : all) {
+            forwardRequest(t);
         }
     }
 
@@ -121,12 +113,6 @@ public class InterceptManager {
         forwardActions.clear();
         dropActions.values().forEach(Runnable::run);
         dropActions.clear();
-    }
-
-    private boolean isBancoCnRequest(ProxyTransaction t) {
-        if (t.getRequest() == null || t.getRequest().getMethod() == null) return false;
-        String uri = t.getRequest().getMethod().getUri();
-        return uri != null && uri.toLowerCase().contains("bancocn.com");
     }
 
     private String safeUri(ProxyTransaction t) {

@@ -1,7 +1,6 @@
 package com.wagyu.repeater;
 
 import com.wagyu.core.model.HttpHeader;
-import com.wagyu.core.model.HttpMethod;
 import com.wagyu.core.model.HttpRequest;
 import com.wagyu.core.model.HttpResponse;
 import com.wagyu.core.model.ProxyTransaction;
@@ -23,9 +22,9 @@ import java.net.URI;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
 @Component
 public class RepeaterEngine {
@@ -46,8 +45,9 @@ public class RepeaterEngine {
                 int port = uri.getPort() != -1 ? uri.getPort() : ("https".equals(uri.getScheme()) ? 443 : 80);
                 boolean useSsl = "https".equals(uri.getScheme());
 
-                ChannelHandler handler = new RepeaterClientHandler();
-                ChannelFuture connectFuture;
+                // Create a CompletableFuture that the handler will complete with the real response
+                CompletableFuture<FullHttpResponse> responseFuture = new CompletableFuture<>();
+                RepeaterClientHandler handler = new RepeaterClientHandler(responseFuture);
 
                 Bootstrap bootstrap = new Bootstrap();
                 bootstrap.group(group).channel(NioSocketChannel.class)
@@ -66,15 +66,17 @@ public class RepeaterEngine {
                                     }
                                 }
                                 p.addLast(new HttpClientCodec());
-                                p.addLast(new HttpObjectAggregator(65536));
+                                p.addLast(new HttpObjectAggregator(1048576)); // 1 MB max
                                 p.addLast(handler);
                             }
                         });
 
-                connectFuture = bootstrap.connect(host, port).sync();
+                long startMs = System.currentTimeMillis();
+                ChannelFuture connectFuture = bootstrap.connect(host, port).sync();
                 Channel channel = connectFuture.channel();
 
-                io.netty.handler.codec.http.HttpMethod method = io.netty.handler.codec.http.HttpMethod.valueOf(request.getMethod().getName());
+                io.netty.handler.codec.http.HttpMethod method =
+                        io.netty.handler.codec.http.HttpMethod.valueOf(request.getMethod().getName());
                 String path = uri.getRawPath() != null ? uri.getRawPath() : "/";
                 if (uri.getRawQuery() != null) path += "?" + uri.getRawQuery();
 
@@ -93,14 +95,27 @@ public class RepeaterEngine {
 
                 channel.writeAndFlush(nettyReq).sync();
 
-                Thread.sleep(500);
+                // Wait for the REAL response from the server (up to 30 seconds)
+                FullHttpResponse nettyResponse = responseFuture.get(30, TimeUnit.SECONDS);
+                long elapsed = System.currentTimeMillis() - startMs;
+
+                // Convert Netty response to Wagyu model
+                List<HttpHeader> respHeaders = new ArrayList<>();
+                nettyResponse.headers().forEach(e ->
+                        respHeaders.add(new HttpHeader(e.getKey(), e.getValue())));
+
+                byte[] respBody = new byte[nettyResponse.content().readableBytes()];
+                nettyResponse.content().readBytes(respBody);
+                nettyResponse.release();
+
                 HttpResponse response = HttpResponse.builder()
                         .httpVersion("HTTP/1.1")
-                        .statusCode(200)
-                        .statusText("OK")
-                        .headers(new ArrayList<>())
+                        .statusCode(nettyResponse.status().code())
+                        .statusText(nettyResponse.status().reasonPhrase())
+                        .headers(respHeaders)
+                        .body(respBody)
                         .timestamp(Instant.now())
-                        .responseTimeMs(500)
+                        .responseTimeMs(elapsed)
                         .build();
 
                 ProxyTransaction transaction = new ProxyTransaction(request);

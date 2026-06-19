@@ -4,50 +4,50 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.wagyu.ui.controllers.MainController"
-      style="-fx-background-color:#f8f9fa; -fx-font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -fx-font-size:13px;">
+      style=" -fx-font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -fx-font-size:13px;">
 
     <!-- ═══════════════ TOP BAR ═══════════════ -->
     <HBox alignment="CENTER_LEFT" spacing="10"
-          style="-fx-background-color:#ffffff;
-                 -fx-border-color:transparent transparent #e2e6ea transparent;
+          style="
+                 
                  -fx-border-width:0 0 1 0;
                  -fx-padding:8 14;">
 
         <!-- Brand -->
-        <Label text="WAGYU" style="-fx-text-fill:#0056b3; -fx-font-size:16px; -fx-font-weight:bold;"/>
-        <Label text="SUITE"   style="-fx-text-fill:#6c757d; -fx-font-size:16px; -fx-font-weight:bold;"/>
+        <Label text="WAGYU" style=" -fx-font-size:16px; -fx-font-weight:bold;"/>
+        <Label text="SUITE"   style=" -fx-font-size:16px; -fx-font-weight:bold;"/>
 
         <Separator orientation="VERTICAL" prefHeight="22"/>
 
         <!-- Port -->
-        <Label text="Port:" style="-fx-text-fill:#495057; -fx-font-size:12px;"/>
+        <Label text="Port:" style=" -fx-font-size:12px;"/>
         <TextField fx:id="proxyPort" text="8081" prefWidth="66" prefHeight="28"
-                   style="-fx-background-color:#ffffff; -fx-text-fill:#212529;
-                          -fx-border-color:#ced4da; -fx-border-width:1;
+                   style=" 
+                           -fx-border-width:1;
                           -fx-border-radius:4; -fx-background-radius:4;
                           -fx-font-size:12px; -fx-padding:3 8;"/>
 
         <!-- START button -->
-        <Button fx:id="btnStart" prefWidth="88" prefHeight="28" onAction="#startProxy"
-                style="-fx-background-color:#28a745;
-                       -fx-border-color:#218838; -fx-border-width:1;
+        <Button fx:id="btnStart" onAction="#startProxy"
+                style="
+                        -fx-border-width:1;
                        -fx-border-radius:4; -fx-background-radius:4;
                        -fx-cursor:hand;">
             <graphic>
                 <Label text="▶  START"
-                       style="-fx-text-fill:white; -fx-font-weight:bold; -fx-font-size:12px;"/>
+                       style=" -fx-font-weight:bold; -fx-font-size:12px;"/>
             </graphic>
         </Button>
 
         <!-- STOP button -->
-        <Button fx:id="btnStop" prefWidth="88" prefHeight="28" onAction="#stopProxy"
-                style="-fx-background-color:#dc3545;
-                       -fx-border-color:#c82333; -fx-border-width:1;
+        <Button fx:id="btnStop" onAction="#stopProxy"
+                style="
+                        -fx-border-width:1;
                        -fx-border-radius:4; -fx-background-radius:4;
                        -fx-cursor:hand;">
             <graphic>
                 <Label text="■  STOP"
-                       style="-fx-text-fill:white; -fx-font-weight:bold; -fx-font-size:12px;"/>
+                       style=" -fx-font-weight:bold; -fx-font-size:12px;"/>
             </graphic>
         </Button>
 
@@ -55,73 +55,89 @@
 
         <!-- INTERCEPT -->
         <CheckBox fx:id="interceptToggle" text="INTERCEPT" onAction="#toggleIntercept"
-                  style="-fx-text-fill:#495057; -fx-font-weight:bold; -fx-font-size:12px;"/>
+                  style=" -fx-font-weight:bold; -fx-font-size:12px;"/>
+
+        <Separator orientation="VERTICAL" prefHeight="22"/>
+
+        <!-- THEME -->
+        <ToggleButton fx:id="themeToggle" text="Dark Mode" onAction="#toggleTheme"
+                  style=" -fx-font-weight:bold; -fx-font-size:12px;"/>
 
         <Separator orientation="VERTICAL" prefHeight="22"/>
 
         <!-- Target -->
-        <Label text="Target:" style="-fx-text-fill:#495057; -fx-font-size:12px;"/>
-        <TextField fx:id="targetUrl" text="http://bancocn.com" prefHeight="28"
+        <Label text="Target:" style=" -fx-font-size:12px;"/>
+        <TextField fx:id="targetUrl" text="" promptText="http://target.com" prefHeight="28"
                    HBox.hgrow="ALWAYS"
-                   style="-fx-background-color:#ffffff; -fx-text-fill:#212529;
-                          -fx-border-color:#ced4da; -fx-border-width:1;
+                   style=" 
+                           -fx-border-width:1;
                           -fx-border-radius:4; -fx-background-radius:4;
                           -fx-font-size:12px; -fx-padding:3 8;"/>
-        <Button prefHeight="28" onAction="#setTarget"
-                style="-fx-background-color:#f8f9fa;
-                       -fx-border-color:#ced4da; -fx-border-width:1;
+        <Button onAction="#setTarget"
+                style="
+                        -fx-border-width:1;
                        -fx-border-radius:4; -fx-background-radius:4;
                        -fx-padding:0 10; -fx-cursor:hand;">
-            <graphic><Label text="Set" style="-fx-text-fill:#495057; -fx-font-size:12px;"/></graphic>
+            <graphic><Label text="Set" style=" -fx-font-size:12px;"/></graphic>
         </Button>
 
         <Region HBox.hgrow="ALWAYS" minWidth="8"/>
 
+        <!-- Theme Toggle -->
+        <Button text="🌙 Theme" onAction="#toggleTheme"
+                style=" 
+                        -fx-border-width:1;
+                       -fx-border-radius:4; -fx-background-radius:4;
+                       -fx-padding:0 10; -fx-cursor:hand;"/>
+
         <!-- Status pill -->
         <Label fx:id="statusPill" text="● STOPPED"
-               style="-fx-background-color:#f8d7da;
-                      -fx-text-fill:#721c24;
+               style="
+                      
                       -fx-font-weight:bold;
                       -fx-font-size:11px;
                       -fx-padding:4 14;
                       -fx-background-radius:12;
-                      -fx-border-color:#f5c6cb;
+                      
                       -fx-border-width:1;
                       -fx-border-radius:12;"/>
     </HBox>
 
     <!-- ═══════════════ TABS ═══════════════ -->
     <TabPane fx:id="mainTabPane" VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE"
-             style="-fx-background-color:#f8f9fa; -fx-tab-min-height:30px;">
+             style=" -fx-tab-min-height:30px;">
         <Tab text="Proxy">
             <fx:include source="ProxyView.fxml"/>
         </Tab>
         <Tab text="Repeater">
             <fx:include source="RepeaterView.fxml"/>
         </Tab>
+        <Tab text="Intruder">
+            <fx:include source="IntruderView.fxml"/>
+        </Tab>
     </TabPane>
 
     <!-- ═══════════════ STATUS BAR ═══════════════ -->
     <HBox alignment="CENTER_LEFT" spacing="14"
-          style="-fx-background-color:#f1f3f5;
-                 -fx-border-color:#e2e6ea transparent transparent transparent;
+          style="
+                 
                  -fx-border-width:1 0 0 0;
                  -fx-padding:5 14;">
-        <Label text="Requests:" style="-fx-text-fill:#6c757d; -fx-font-size:11px;"/>
+        <Label text="Requests:" style=" -fx-font-size:11px;"/>
         <Label fx:id="reqCount" text="0"
-               style="-fx-background-color:#e9ecef; -fx-text-fill:#495057;
+               style=" 
                       -fx-font-weight:bold; -fx-font-size:11px;
-                      -fx-padding:2 9; -fx-background-radius:10; -fx-border-color:#ced4da; -fx-border-radius:10;"/>
-        <Label text="Intercepted:" style="-fx-text-fill:#6c757d; -fx-font-size:11px;"/>
+                      -fx-padding:2 9; -fx-background-radius:10;  -fx-border-radius:10;"/>
+        <Label text="Intercepted:" style=" -fx-font-size:11px;"/>
         <Label fx:id="intCount" text="0"
-               style="-fx-background-color:#e9ecef; -fx-text-fill:#495057;
+               style=" 
                       -fx-font-weight:bold; -fx-font-size:11px;
-                      -fx-padding:2 9; -fx-background-radius:10; -fx-border-color:#ced4da; -fx-border-radius:10;"/>
+                      -fx-padding:2 9; -fx-background-radius:10;  -fx-border-radius:10;"/>
         <Separator orientation="VERTICAL" prefHeight="14"/>
         <Label fx:id="statusMsg" text="Proxy stopped — press START to begin"
-               style="-fx-text-fill:#6c757d; -fx-font-size:11px;"/>
+               style=" -fx-font-size:11px;"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Label text="Wagyu Suite 1.0" style="-fx-text-fill:#adb5bd; -fx-font-size:10px;"/>
+        <Label text="Wagyu Suite 1.0" style=" -fx-font-size:10px;"/>
     </HBox>
 
 </VBox>

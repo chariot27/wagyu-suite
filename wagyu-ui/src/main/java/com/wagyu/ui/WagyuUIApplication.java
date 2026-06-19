@@ -21,9 +21,8 @@ public class WagyuUIApplication extends Application {
         loader.setControllerFactory(springApp.getApplicationContext()::getBean);
         Parent root = loader.load();
 
-        // Cena com tamanho inicial generoso — sem CSS externo forçado
-        // (os FXMLs já têm inline styles completos)
         Scene scene = new Scene(root, 1400, 860);
+        scene.getStylesheets().add(getClass().getResource("/css/light.css").toExternalForm());
 
         primaryStage.setTitle("⚡ Wagyu Suite — Proxy & Repeater");
         primaryStage.setMinWidth(900);

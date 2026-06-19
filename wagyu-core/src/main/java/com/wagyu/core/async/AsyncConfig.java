@@ -50,48 +50,7 @@ public class AsyncConfig {
         );
     }
 
-    @Bean(name = "scannerExecutor")
-    public Executor scannerExecutor() {
-        return new ThreadPoolExecutor(
-                5,
-                30,
-                60L,
-                TimeUnit.SECONDS,
-                new LinkedBlockingQueue<>(5000),
-                r -> {
-                    Thread t = new Thread(r, "scanner-worker");
-                    t.setDaemon(true);
-                    return t;
-                },
-                new ThreadPoolExecutor.CallerRunsPolicy()
-        );
-    }
 
-    @Bean(name = "crawlerExecutor")
-    public Executor crawlerExecutor() {
-        return new ThreadPoolExecutor(
-                3,
-                15,
-                60L,
-                TimeUnit.SECONDS,
-                new LinkedBlockingQueue<>(2000),
-                r -> {
-                    Thread t = new Thread(r, "crawler-worker");
-                    t.setDaemon(true);
-                    return t;
-                },
-                new ThreadPoolExecutor.CallerRunsPolicy()
-        );
-    }
-
-    @Bean(name = "collaboratorExecutor")
-    public Executor collaboratorExecutor() {
-        return Executors.newFixedThreadPool(5, r -> {
-            Thread t = new Thread(r, "collaborator-worker");
-            t.setDaemon(true);
-            return t;
-        });
-    }
 
     @Bean(name = "taskExecutor")
     public Executor taskExecutor() {

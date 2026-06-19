@@ -48,7 +48,7 @@ public class MainController {
             }
         }));
 
-        setStatus("Proxy stopped — press START to begin", false);
+        Platform.runLater(this::startProxy);
     }
 
     /* ── Proxy controls ─────────────────────────────────── */
@@ -101,6 +101,25 @@ public class MainController {
     }
 
     @FXML
+    private ToggleButton themeToggle;
+
+    @FXML
+    private void toggleTheme() {
+        boolean dark = themeToggle.isSelected();
+        javafx.scene.Scene scene = mainTabPane.getScene();
+        if (scene != null) {
+            scene.getStylesheets().clear();
+            if (dark) {
+                scene.getStylesheets().add(getClass().getResource("/css/dracula.css").toExternalForm());
+                themeToggle.setText("Light Mode");
+            } else {
+                scene.getStylesheets().add(getClass().getResource("/css/light.css").toExternalForm());
+                themeToggle.setText("Dark Mode");
+            }
+        }
+    }
+
+    @FXML
     private void setTarget() {
         String url = targetUrl.getText().trim();
         if (!url.isEmpty())
@@ -114,6 +133,8 @@ public class MainController {
             }
         });
     }
+
+
 
     /* ── Helper ──────────────────────────────────────────── */
     private void setStatus(String msg, boolean ok) {

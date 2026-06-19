@@ -23,6 +23,7 @@ public class ProxyServer {
 
     private final InterceptManager interceptManager;
     private final Executor proxyExecutor;
+    private final com.wagyu.core.proxy.CertificateManager certificateManager;
     private EventLoopGroup bossGroup;
     private EventLoopGroup workerGroup;
     private Channel serverChannel;
@@ -31,9 +32,11 @@ public class ProxyServer {
     private boolean running = false;
 
     public ProxyServer(InterceptManager interceptManager,
-                       @org.springframework.beans.factory.annotation.Qualifier("proxyExecutor") Executor proxyExecutor) {
+                       @org.springframework.beans.factory.annotation.Qualifier("proxyExecutor") Executor proxyExecutor,
+                       com.wagyu.core.proxy.CertificateManager certificateManager) {
         this.interceptManager = interceptManager;
         this.proxyExecutor = proxyExecutor;
+        this.certificateManager = certificateManager;
     }
 
     public void start(int port) throws InterruptedException {
@@ -50,7 +53,7 @@ public class ProxyServer {
                         ChannelPipeline pipeline = ch.pipeline();
                         pipeline.addLast(new HttpServerCodec());
                         pipeline.addLast(new HttpObjectAggregator(65536));
-                        pipeline.addLast(new ProxyHandler(ProxyServer.this));
+                        pipeline.addLast(new ProxyHandler(ProxyServer.this, proxyExecutor));
                     }
                 })
                 .option(ChannelOption.SO_BACKLOG, 128)
@@ -74,6 +77,7 @@ public class ProxyServer {
     public boolean isRunning() { return running; }
     public int getPort() { return port; }
     public InterceptManager getInterceptManager() { return interceptManager; }
+    public com.wagyu.core.proxy.CertificateManager getCertificateManager() { return certificateManager; }
 
     public void addTransactionListener(Consumer<ProxyTransaction> listener) {
         this.transactionListeners.add(listener);

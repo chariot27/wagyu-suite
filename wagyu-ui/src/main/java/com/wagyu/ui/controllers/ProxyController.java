@@ -114,8 +114,11 @@ public class ProxyController {
         interceptBanner.setVisible(false);
         interceptBanner.setManaged(false);
 
-        /* -- Wire proxy listener -- */
+        /* -- Wire proxy listener (filter out CONNECT tunnel requests) -- */
         proxyServer.addTransactionListener(t -> Platform.runLater(() -> {
+            // Skip CONNECT requests — they are tunnel setup, not actual content
+            if ("CONNECT".equalsIgnoreCase(safeMethod(t))) return;
+
             allTx.add(0, t);
             histCount.setText(allTx.size() + " req");
 
@@ -215,6 +218,12 @@ public class ProxyController {
     }
 
     @FXML
+    private void forwardAllIntercepted() {
+        interceptManager.forwardAll();
+        showNextIntercepted();
+    }
+
+    @FXML
     private void dropIntercepted() {
         if (currentIntercepted != null)
             interceptManager.dropRequest(currentIntercepted);
@@ -257,7 +266,7 @@ public class ProxyController {
         }
         reqStr.append("\n");
         if (req.getBody() != null) {
-            reqStr.append(new String(req.getBody()));
+            reqStr.append(new String(req.getBody(), java.nio.charset.StandardCharsets.UTF_8));
         }
         return reqStr.toString();
     }
@@ -307,7 +316,7 @@ public class ProxyController {
     private com.wagyu.core.model.HttpRequest parseRawRequest(String raw) {
         String[] parts = raw.split("\n\n", 2);
         String headPart = parts[0];
-        byte[] body = parts.length > 1 ? parts[1].getBytes() : null;
+        byte[] body = parts.length > 1 ? parts[1].getBytes(java.nio.charset.StandardCharsets.UTF_8) : null;
         
         String[] lines = headPart.split("\n");
         String reqLine = lines[0].trim();

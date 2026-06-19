@@ -29,7 +29,7 @@
         <junit.version>5.10.3</junit.version>
         <mockito.version>5.12.0</mockito.version>
         <assertj.version>3.26.0</assertj.version>
-        <sqlite.version>3.46.0.0</sqlite.version>
+
         <netty.version>4.1.110.Final</netty.version>
         <slf4j.version>2.0.13</slf4j.version>
         <logback.version>1.5.18</logback.version>
@@ -41,10 +41,7 @@
         <module>wagyu-proxy</module>
         <module>wagyu-repeater</module>
         <module>wagyu-intruder</module>
-        <module>wagyu-scanner</module>
-        <module>wagyu-collaborator</module>
         <module>wagyu-ui</module>
-        <module>wagyu-api</module>
     </modules>
 
     <dependencyManagement>
@@ -70,16 +67,7 @@
                 <artifactId>wagyu-intruder</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <dependency>
-                <groupId>com.wagyu</groupId>
-                <artifactId>wagyu-scanner</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.wagyu</groupId>
-                <artifactId>wagyu-collaborator</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+
 
             <!-- Spring Boot -->
             <dependency>
@@ -90,12 +78,7 @@
                 <scope>import</scope>
             </dependency>
 
-            <!-- SQLite -->
-            <dependency>
-                <groupId>org.xerial</groupId>
-                <artifactId>sqlite-jdbc</artifactId>
-                <version>${sqlite.version}</version>
-            </dependency>
+
 
             <!-- Netty for proxy -->
             <dependency>

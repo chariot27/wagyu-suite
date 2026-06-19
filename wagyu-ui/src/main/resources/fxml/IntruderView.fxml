@@ -2,129 +2,104 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<!-- IntruderView — attack-optimised resizable layout -->
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.wagyu.ui.controllers.IntruderController"
-            style="-fx-background-color:#0d0f14;">
+<!-- IntruderView — Minimalist & Attack-Optimised -->
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.wagyu.ui.controllers.IntruderController">
 
     <!-- ── TOP: Attack config toolbar ── -->
     <top>
         <VBox>
-            <HBox styleClass="tool-bar" spacing="10" alignment="CENTER_LEFT">
-                <Label text="Attack Type:" style="-fx-text-fill:#8892b0;"/>
-                <ComboBox fx:id="attackTypeCombo" prefWidth="160"/>
+            <HBox styleClass="tool-bar" spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 10 14;">
+                <Label text="Attack Type:" style="-fx-font-weight:bold;"/>
+                <ComboBox fx:id="attackTypeCombo"/>
                 <Separator/>
-                <Label text="Threads:"/>
-                <TextField fx:id="threadCount" text="10" prefWidth="55"/>
+                <Label text="Target:" style="-fx-font-weight:bold;"/>
+                <TextField fx:id="intruderTarget" promptText="https://target.com/login" HBox.hgrow="ALWAYS"/>
                 <Separator/>
-                <Label text="Delay (ms):"/>
-                <TextField fx:id="requestDelay" text="0" prefWidth="55"/>
-                <Separator/>
-                <Label text="Timeout (s):"/>
-                <TextField fx:id="requestTimeout" text="10" prefWidth="55"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Button text="▶  Start Attack" onAction="#startAttack"
-                        styleClass="btn-primary" prefWidth="120"/>
-                <Button text="■  Stop"         onAction="#stopAttack"
-                        styleClass="btn-danger"  prefWidth="80"/>
+                <Button text="▶ Start Attack" onAction="#startAttack" styleClass="btn-primary"/>
+                <Button text="■ Stop" onAction="#stopAttack" styleClass="btn-danger"/>
             </HBox>
-            <!-- Progress row -->
-            <HBox spacing="10" alignment="CENTER_LEFT"
-                  style="-fx-padding:4 14; -fx-background-color:#0a0c11;
-                         -fx-border-color:transparent transparent #2e3650 transparent;
-                         -fx-border-width:0 0 1 0;">
-                <Label text="Progress:" style="-fx-text-fill:#4a5578;"/>
+            
+            <!-- Advanced Settings (Hidden by default) -->
+            <TitledPane text="⚙ Advanced Settings" expanded="false" style="-fx-padding: 0;">
+                <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 8 14;">
+                    <Label text="Threads:"/>
+                    <TextField fx:id="threadCount" text="10" prefWidth="55"/>
+                    <Label text="Delay (ms):"/>
+                    <TextField fx:id="requestDelay" text="0" prefWidth="55"/>
+                    <Label text="Timeout (s):"/>
+                    <TextField fx:id="requestTimeout" text="10" prefWidth="55"/>
+                </HBox>
+            </TitledPane>
+
+            <!-- Progress row (Hidden until attack starts) -->
+            <HBox fx:id="progressRow" spacing="10" alignment="CENTER_LEFT" style="-fx-padding:8 14;" visible="false" managed="false">
+                <Label text="Progress:"/>
                 <ProgressBar fx:id="progressBar" prefWidth="300" prefHeight="10"/>
-                <Label fx:id="progressLabel" text="0 / 0"
-                       style="-fx-text-fill:#8892b0; -fx-font-weight:bold;"/>
-                <Separator/>
-                <Label text="Errors:"/>
-                <Label fx:id="errorCount" text="0" style="-fx-text-fill:#e74c3c; -fx-font-weight:bold;"/>
-                <Separator/>
-                <Label text="Elapsed:"/>
-                <Label fx:id="elapsedTime" text="0s" style="-fx-text-fill:#8892b0;"/>
+                <Label fx:id="progressLabel" text="0 / 0" style="-fx-font-weight:bold;"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Label fx:id="attackStatus" text="Idle"
-                       style="-fx-text-fill:#4a5578; -fx-font-size:11px;"/>
+                <Label fx:id="errorCount" text="Errors: 0" style="-fx-text-fill:#e74c3c;"/>
+                <Label fx:id="elapsedTime" text="Time: 0s"/>
             </HBox>
         </VBox>
     </top>
 
     <!-- ── CENTER: Template + Payloads (resizable) ── -->
     <center>
-        <SplitPane dividerPositions="0.45" orientation="VERTICAL">
+        <SplitPane dividerPositions="0.6" orientation="HORIZONTAL">
 
             <!-- Request template -->
-            <VBox minHeight="80">
-                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10">
-                    <Label text="Request Template" styleClass="heading"/>
+            <VBox>
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12;">
+                    <Label text="Request Template" styleClass="heading" style="-fx-font-weight:bold;"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Button text="Add §" onAction="#addPayloadMarker"
-                            style="-fx-font-size:11px;" prefWidth="60"/>
-                    <Button text="Auto §" onAction="#autoMark"
-                            style="-fx-font-size:11px;" prefWidth="60"/>
-                    <Button text="Clear §" onAction="#clearMarkers"
-                            style="-fx-font-size:11px;" prefWidth="65"/>
-                    <Separator/>
-                    <Label text="Target:"/>
-                    <TextField fx:id="intruderTarget" prefWidth="250"
-                               promptText="https://bancocn.com/login"/>
+                    <Button text="Add §" onAction="#addPayloadMarker" />
+                    <Button text="Auto §" onAction="#autoMark" />
+                    <Button text="Clear §" onAction="#clearMarkers" />
                 </HBox>
-                <TextArea fx:id="requestTemplate" styleClass="code-editor"
-                          wrapText="false" VBox.vgrow="ALWAYS"
-                          promptText="POST /login HTTP/1.1&#10;Host: bancocn.com&#10;Content-Type: application/x-www-form-urlencoded&#10;&#10;username=§admin§&amp;password=§password§"/>
+                <TextArea fx:id="requestTemplate" styleClass="code-editor" wrapText="false" VBox.vgrow="ALWAYS"
+                          promptText="POST /login HTTP/1.1&#10;Host: target.com&#10;Content-Type: application/x-www-form-urlencoded&#10;&#10;username=§admin§&amp;password=§password§"/>
             </VBox>
 
             <!-- Payload config -->
-            <VBox minHeight="80">
-                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10">
-                    <Label text="Payloads" styleClass="heading"/>
-                    <Separator/>
-                    <Label text="Payload Set:"/>
-                    <ComboBox fx:id="payloadSetSelector" prefWidth="80"/>
-                    <Label text="Type:"/>
-                    <ComboBox fx:id="payloadType" prefWidth="160"/>
+            <VBox>
+                <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12;">
+                    <Label text="Payloads" styleClass="heading" style="-fx-font-weight:bold;"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Button text="Load File…" onAction="#loadPayloadFile" style="-fx-font-size:11px;"/>
-                    <Button text="Paste"      onAction="#pastePayloads"   style="-fx-font-size:11px;"/>
-                    <Button text="Clear"      onAction="#clearPayloads"   style="-fx-font-size:11px;"/>
+                    <Button text="Load" onAction="#loadPayloadFile" />
+                    <Button text="Paste" onAction="#pastePayloads" />
+                    <Button text="Clear" onAction="#clearPayloads" />
                 </HBox>
-                <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS">
-                    <VBox spacing="4" style="-fx-padding:6;">
-                        <Label text="Payload Set 1" style="-fx-text-fill:#4a5578; -fx-font-size:11px;"/>
-                        <TextArea fx:id="payloadSet1" styleClass="code-editor"
-                                  wrapText="false" VBox.vgrow="ALWAYS"
-                                  promptText="admin&#10;root&#10;test"/>
+                <SplitPane dividerPositions="0.5" VBox.vgrow="ALWAYS" orientation="VERTICAL">
+                    <VBox spacing="4" style="-fx-padding:8;">
+                        <Label text="Payload Set 1" style="-fx-font-weight:bold;"/>
+                        <TextArea fx:id="payloadSet1" styleClass="code-editor" wrapText="false" VBox.vgrow="ALWAYS" promptText="admin&#10;root"/>
                     </VBox>
-                    <VBox spacing="4" style="-fx-padding:6;">
-                        <Label text="Payload Set 2" style="-fx-text-fill:#4a5578; -fx-font-size:11px;"/>
-                        <TextArea fx:id="payloadSet2" styleClass="code-editor"
-                                  wrapText="false" VBox.vgrow="ALWAYS"
-                                  promptText="password&#10;123456&#10;password1"/>
+                    <VBox spacing="4" style="-fx-padding:8;">
+                        <Label text="Payload Set 2" style="-fx-font-weight:bold;"/>
+                        <TextArea fx:id="payloadSet2" styleClass="code-editor" wrapText="false" VBox.vgrow="ALWAYS" promptText="123456"/>
                     </VBox>
                 </SplitPane>
             </VBox>
+
         </SplitPane>
     </center>
 
     <!-- ── BOTTOM: Results table ── -->
     <bottom>
-        <VBox style="-fx-border-color:#2e3650; -fx-border-width:1 0 0 0;" prefHeight="250" minHeight="120">
-            <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10">
-                <Label text="Results" styleClass="heading"/>
-                <Label fx:id="resultCount" text="0 results"
-                       style="-fx-text-fill:#4a5578; -fx-font-size:11px;"/>
+        <VBox prefHeight="250" minHeight="120">
+            <HBox styleClass="panel-header" alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 12;">
+                <Label text="Results" styleClass="heading" style="-fx-font-weight:bold;"/>
+                <Label fx:id="resultCount" text="0 results" style="-fx-font-size:11px;"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button text="Save Results…" onAction="#saveResults" style="-fx-font-size:11px;"/>
-                <Button text="Clear"         onAction="#clearResults" style="-fx-font-size:11px;"/>
-                <ComboBox fx:id="resultSort" prefWidth="120" style="-fx-font-size:11px;"/>
+                <Button text="Save" onAction="#saveResults" />
+                <Button text="Clear" onAction="#clearResults" />
             </HBox>
             <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colResultNum"    text="#"        prefWidth="45"/>
-                    <TableColumn fx:id="colResultPayload" text="Payload" prefWidth="200"/>
-                    <TableColumn fx:id="colResultStatus"  text="Status"  prefWidth="65"/>
-                    <TableColumn fx:id="colResultLength"  text="Length"  prefWidth="80"/>
+                    <TableColumn fx:id="colResultPayload" text="Payload" prefWidth="250"/>
+                    <TableColumn fx:id="colResultStatus"  text="Status"  prefWidth="80"/>
+                    <TableColumn fx:id="colResultLength"  text="Length"  prefWidth="100"/>
                     <TableColumn fx:id="colResultTime"    text="Time"    prefWidth="80"/>
                     <TableColumn fx:id="colResultError"   text="Error"   prefWidth="200"/>
                 </columns>
