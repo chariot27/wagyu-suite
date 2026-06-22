@@ -104,7 +104,18 @@ public class HttpResponse {
     @JsonIgnore
     public String getBodyAsString() {
         if (body == null) return "";
-        return new String(body, StandardCharsets.UTF_8);
+        String s = new String(body, StandardCharsets.UTF_8);
+        int unreadableCount = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\uFFFD' || c == '\0') {
+                unreadableCount++;
+            }
+        }
+        if (unreadableCount > 10 || (s.length() > 0 && (double)unreadableCount / s.length() > 0.05)) {
+            return "[Unreadable or Binary Data - " + body.length + " bytes]";
+        }
+        return s;
     }
 
     @JsonIgnore

@@ -1,0 +1,15 @@
+Reverse Engineering Analysis Export
+URL: https://www.agoda.com/pt-br/?ds=W%2Bx%2FcZGbWuDl6qkr
+Time: 2026-06-19T18:15:55.751422933
+Endpoints captured: 2
+
+--- POST https://bento.agoda.com/v2_1?p=js&v=1.19.1&t=1781903716808&sid=2z11we4uqfv0swstrtz120f0&police=true ---
+Response: 
+
+--- POST https://bento.agoda.com/v2_1?p=js&v=1.19.1&t=1781903718277&sid=2z11we4uqfv0swstrtz120f0&police=true ---
+Response: 
+
+
+=== localStorage ===
+Error loading storage: TypeError: null is not an object (evaluating 'localStorage.length')
+=== Console ===

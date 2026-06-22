@@ -158,7 +158,7 @@ public class ProxyHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
                 if (transaction.getRequest().getHeaders() != null) {
                     for (HttpHeader h : transaction.getRequest().getHeaders()) {
                         if (!HOP_BY_HOP_HEADERS.contains(h.getName().toLowerCase())) {
-                            conn.setRequestProperty(h.getName(), h.getValue());
+                            conn.addRequestProperty(h.getName(), h.getValue());
                         }
                     }
                 }
@@ -182,7 +182,9 @@ public class ProxyHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
                 List<HttpHeader> respHeaders = new ArrayList<>();
                 conn.getHeaderFields().forEach((name, values) -> {
                     if (name != null) {
-                        respHeaders.add(HttpHeader.parse(name + ": " + String.join(", ", values)));
+                        for (String value : values) {
+                            respHeaders.add(HttpHeader.parse(name + ": " + value));
+                        }
                     }
                 });
 
@@ -206,7 +208,7 @@ public class ProxyHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
                 // Copy response headers to Netty
                 for (HttpHeader h : respHeaders) {
                     if (!HOP_BY_HOP_HEADERS.contains(h.getName().toLowerCase())) {
-                        nettyResponse.headers().set(h.getName(), h.getValue());
+                        nettyResponse.headers().add(h.getName(), h.getValue());
                     }
                 }
                 nettyResponse.headers().setInt(HttpHeaderNames.CONTENT_LENGTH, bodyToSend.length);

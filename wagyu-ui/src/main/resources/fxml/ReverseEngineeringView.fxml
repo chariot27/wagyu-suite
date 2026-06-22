@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.wagyu.ui.controllers.ReverseEngineeringController"
+      style="-fx-font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -fx-font-size:13px; -fx-padding:10;">
+
+    <!-- ═══ HEADER ═══ -->
+    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding:0 0 10 0;">
+        <Label text="Reverse Engineering" style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+        <Label text="Web client-side analysis &amp; debugging" style="-fx-font-size:11px; -fx-text-fill:#f8f8f2;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#exportAnalysis" text="Export Analysis" style="-fx-font-size:11px; -fx-padding:5 12;"/>
+    </HBox>
+
+    <!-- ═══ URL BAR ═══ -->
+    <HBox alignment="CENTER_LEFT" spacing="8" style="-fx-padding:0 0 8 0;">
+        <Label text="URL:" style="-fx-font-size:12px;"/>
+        <TextField fx:id="urlField" promptText="https://example.com" HBox.hgrow="ALWAYS" prefHeight="30"
+                   style="-fx-font-size:12px;"/>
+        <Button onAction="#navigate" text="▶ Load" style="-fx-font-size:11px; -fx-padding:5 15; -fx-background-color:#0056b3; -fx-text-fill:white; -fx-cursor:hand;"/>
+        <Button onAction="#reloadPage" text="↻ Reload" style="-fx-font-size:11px; -fx-padding:5 10;"/>
+        <Button onAction="#beautifyJs" text="{ } Beautify JS" style="-fx-font-size:11px; -fx-padding:5 10;"/>
+    </HBox>
+
+    <SplitPane dividerPositions="0.60" VBox.vgrow="ALWAYS">
+
+        <!-- ═══ LEFT: WEBVIEW ═══ -->
+        <VBox VBox.vgrow="ALWAYS" style="-fx-border-color:#44475a; -fx-border-radius:4; -fx-border-width:1;">
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                  style="-fx-padding:5 10; -fx-border-width:0 0 1 0; -fx-background-color:#282a36;">
+                <Label text="WEBVIEW" style="-fx-font-weight:bold; -fx-font-size:11px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#openDevTools" text="DevTools" style="-fx-font-size:10px; -fx-padding:3 8;"/>
+            </HBox>
+            <WebView fx:id="webView" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- ═══ RIGHT: ANALYSIS PANELS ═══ -->
+        <SplitPane dividerPositions="0.50" orientation="VERTICAL" VBox.vgrow="ALWAYS">
+
+            <!-- REQUEST INSPECTOR -->
+            <VBox VBox.vgrow="ALWAYS" style="-fx-border-color:#44475a; -fx-border-radius:4; -fx-border-width:1;">
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      style="-fx-padding:5 10; -fx-border-width:0 0 1 0; -fx-background-color:#282a36;">
+                    <Label text="API REQUESTS" style="-fx-font-weight:bold; -fx-font-size:11px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="requestFilter" promptText="Filter requests..." prefWidth="180" style="-fx-font-size:10px;"/>
+                    <Button onAction="#refreshRequests" text="Refresh" style="-fx-font-size:10px; -fx-padding:3 8;"/>
+                    <Button onAction="#clearRequests" text="Clear" style="-fx-font-size:10px; -fx-padding:3 8;"/>
+                </HBox>
+                <ListView fx:id="requestList" VBox.vgrow="ALWAYS"
+                          style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:11px;"/>
+            </VBox>
+
+            <!-- DETAIL PANEL (JS / Response / Storage) -->
+            <VBox VBox.vgrow="ALWAYS" style="-fx-border-color:#44475a; -fx-border-radius:4; -fx-border-width:1;">
+                <TabPane VBox.vgrow="ALWAYS">
+                    <Tab text="Response">
+                        <TextArea fx:id="responseDetail" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                                  promptText="Response data will appear here..."
+                                  style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:11px;"/>
+                    </Tab>
+                    <Tab text="JavaScript">
+                        <TextArea fx:id="jsEditor" wrapText="true" VBox.vgrow="ALWAYS"
+                                  promptText="JavaScript beautified view / editable snippets..."
+                                  style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:11px;"/>
+                    </Tab>
+                    <Tab text="Storage">
+                        <VBox VBox.vgrow="ALWAYS" style="-fx-padding:5;">
+                            <HBox spacing="8" style="-fx-padding:0 0 5 0;">
+                                <Label text="Storage Inspector" style="-fx-font-weight:bold; -fx-font-size:11px;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button onAction="#refreshStorage" text="Refresh" style="-fx-font-size:10px; -fx-padding:3 8;"/>
+                            </HBox>
+                            <TextArea fx:id="storageViewer" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                                      promptText="localStorage, sessionStorage, cookies..."
+                                      style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:11px;"/>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Console">
+                        <TextArea fx:id="consoleOutput" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                                  promptText="Browser console output..."
+                                  style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:11px; -fx-control-inner-background:#1e1e1e; -fx-text-fill:#d4d4d4;"/>
+                    </Tab>
+                </TabPane>
+            </VBox>
+
+        </SplitPane>
+
+    </SplitPane>
+
+    <!-- ═══ STATUS BAR ═══ -->
+    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding:8 0 0 0;">
+        <Label fx:id="reStatus" text="Ready" style="-fx-font-size:11px; -fx-text-fill:#f8f8f2;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="endpointCount" text="Endpoints: 0" style="-fx-font-size:10px; -fx-text-fill:#f8f8f2;"/>
+    </HBox>
+
+</VBox>

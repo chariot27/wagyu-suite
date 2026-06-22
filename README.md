@@ -14,7 +14,12 @@
 - **Intruder** - Automated attacks WITHOUT rate limiting (Sniper, Battering Ram, Pitchfork, Cluster Bomb)
 - **Dynamic Themes** - Seamless toggle between Light mode and Dracula at Night.
 
-### Phase 2 (Planned)
+### Phase 2 (Completed)
+- **Scope** - Scope management with in-scope/out-of-scope classification, subfinder integration, and export
+- **Port Scans** - Visual nmap command builder with 9 option categories and real-time terminal
+- **Reverse Engineering** - WebView-based client-side analysis with JS beautifier and request inspector
+
+### Phase 3 (Planned)
 - **Session Handling** - Session rules and macros
 - **Project Files** - Save/load project sessions
 
@@ -49,6 +54,8 @@ wagyu-suite/
 - Maven 3.9+
 - MongoDB (running on `localhost:27017`)
 - Google Chrome/Chromium (for isolated proxy profile)
+- **nmap** (for Port Scans tab)
+- **subfinder** (for Scope tab, optional)
 
 ### Build
 
@@ -93,6 +100,9 @@ The project uses high-performance async processing for:
 | Intercepting Proxy | ✅ | ✅ | ✅ |
 | Repeater | ✅ | ✅ | ✅ |
 | Intruder | ✅ No limits | ⚠️ Throttled | ✅ |
+| Scope Management | ✅ | ✅ | ✅ |
+| Port Scanner | ✅ nmap builder | ❌ | ❌ |
+| Reverse Engineering | ✅ WebView + JS | ❌ | ✅ |
 | Themes (Dracula) | ✅ | ❌ | ❌ |
 | Project Files | 🔜 | ❌ | ✅ |
 | Open Source | ✅ | ❌ | ❌ |
@@ -109,3 +119,9 @@ This project is licensed under the GNU Affero General Public License v3.0 - see 
 ## Disclaimer
 
 This tool is for authorized security testing only. Always obtain proper authorization before testing any system you don't own.
+
+**Ethical Usage Notice:**
+- Only test targets that are marked as in-scope in the Scope tab
+- Respect the rules and scope of each Bug Bounty program
+- The Port Scans and Intruder modules will warn and block out-of-scope targets
+- Never use this tool for unauthorized access or malicious purposes

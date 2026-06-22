@@ -14,7 +14,7 @@ public class MainController {
     /* ── FXML bindings ──────────────────────────────────── */
     @FXML private TextField  proxyPort;
     @FXML private CheckBox   interceptToggle;
-    @FXML private TextField  targetUrl;
+    @FXML private ToggleButton scopeToggle;
     @FXML private Label      statusPill;
     @FXML private Label      reqCount;
     @FXML private Label      intCount;
@@ -28,6 +28,8 @@ public class MainController {
     private int totalRequests    = 0;
     private int totalIntercepted = 0;
     private boolean running      = false;
+    private Process browserProcess;
+    private static boolean scopeEnabled = true;
 
     /* ── Init ───────────────────────────────────────────── */
     @FXML
@@ -73,6 +75,7 @@ public class MainController {
                     setStatus("Proxy escutando na porta " + port +
                               " — configure seu browser para usar 127.0.0.1:" + port, true);
                 });
+                launchBrowser(port);
             } catch (Exception ex) {
                 Platform.runLater(() ->
                     setStatus("Erro ao iniciar: " + ex.getMessage(), false));
@@ -84,6 +87,9 @@ public class MainController {
     private void stopProxy() {
         proxyServer.stop();
         running = false;
+        if (browserProcess != null && browserProcess.isAlive()) {
+            browserProcess.destroy();
+        }
         statusPill.setText("● STOPPED");
         statusPill.getStyleClass().setAll("pill-stopped");
         setStatus("Proxy parado.", false);
@@ -120,10 +126,22 @@ public class MainController {
     }
 
     @FXML
-    private void setTarget() {
-        String url = targetUrl.getText().trim();
-        if (!url.isEmpty())
-            setStatus("Alvo definido: " + url, true);
+    private void toggleScope() {
+        boolean on = scopeToggle.isSelected();
+        scopeEnabled = on;
+        if (on) {
+            scopeToggle.setText("ENABLED");
+            scopeToggle.setStyle("-fx-font-weight:bold; -fx-font-size:12px;");
+            setStatus("Scope enforcement ON — out-of-scope targets will be blocked", true);
+        } else {
+            scopeToggle.setText("DISABLED");
+            scopeToggle.setStyle("-fx-font-weight:bold; -fx-font-size:12px; -fx-background-color:#dc3545; -fx-text-fill:white;");
+            setStatus("Scope enforcement OFF — all targets allowed (use with caution)", false);
+        }
+    }
+
+    public static boolean isScopeEnabled() {
+        return scopeEnabled;
     }
 
     public void switchToRepeaterTab() {
@@ -137,12 +155,35 @@ public class MainController {
 
 
     /* ── Helper ──────────────────────────────────────────── */
+    private void launchBrowser(int port) {
+        try {
+            if (browserProcess != null && browserProcess.isAlive()) {
+                browserProcess.destroy();
+            }
+            String profileDir = "/tmp/wagyu-chrome-profile-" + port;
+            ProcessBuilder pb = new ProcessBuilder(
+                "google-chrome",
+                "--user-data-dir=" + profileDir,
+                "--proxy-server=http://127.0.0.1:" + port,
+                "--ignore-certificate-errors",
+                "--ignore-certificate-errors-spki-list",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--disable-web-security",
+                "http://github.com"
+            );
+            browserProcess = pb.start();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     private void setStatus(String msg, boolean ok) {
         Platform.runLater(() -> {
             statusMsg.setText(msg);
             statusMsg.setStyle(ok
                 ? "-fx-text-fill:#3ddc84; -fx-font-size:11px;"
-                : "-fx-text-fill:#3a4560; -fx-font-size:11px;");
+                : "-fx-text-fill:#ff5555; -fx-font-size:11px;");
         });
     }
 

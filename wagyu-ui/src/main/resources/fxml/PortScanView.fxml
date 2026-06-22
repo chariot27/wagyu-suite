@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.wagyu.ui.controllers.PortScanController"
+      style="-fx-font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -fx-font-size:13px;">
+
+    <fx:define>
+        <ToggleGroup fx:id="scanTypeGroup"/>
+        <ToggleGroup fx:id="portGroup"/>
+        <ToggleGroup fx:id="timingGroup"/>
+    </fx:define>
+
+    <!-- ═══ HEADER BAR ═══ -->
+    <HBox alignment="CENTER_LEFT" spacing="10"
+          style="-fx-padding:10 14; -fx-border-width:0 0 1 0;">
+        <Label text="PORT SCANS" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+        <Separator orientation="VERTICAL" prefHeight="20"/>
+        <Label text="nmap visual command builder" style="-fx-font-size:11px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#loadFromScope" text="Load from Scope" style="-fx-font-size:11px; -fx-padding:4 12;"/>
+    </HBox>
+
+    <!-- ═══ MAIN BODY ═══ -->
+    <SplitPane dividerPositions="0.38" VBox.vgrow="ALWAYS">
+
+        <!-- ═══ LEFT: COMMAND BUILDER ═══ -->
+        <VBox VBox.vgrow="ALWAYS">
+            <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" style="-fx-background-color:transparent;">
+                <VBox spacing="4" style="-fx-padding:8;">
+
+                    <!-- Target -->
+                    <VBox styleClass="bg-panel, border-panel" style="-fx-padding:4 8; -fx-background-radius:6; -fx-border-radius:6; -fx-border-width:1;">
+                        <Label text="TARGET" style="-fx-font-weight:bold; -fx-font-size:11px; -fx-padding:0 0 4 0;"/>
+                        <TextField fx:id="targetField" promptText="IP, domain, CIDR (comma-separated)"
+                                   HBox.hgrow="ALWAYS" style="-fx-font-size:12px;"/>
+                    </VBox>
+
+                    <!-- Scan Type + Ports row -->
+                    <HBox spacing="8" style="-fx-padding:4 0;">
+                        <!-- Scan Type -->
+                        <VBox styleClass="bg-panel, border-panel" style="-fx-padding:8; -fx-background-radius:6; -fx-border-radius:6; -fx-border-width:1;" HBox.hgrow="ALWAYS">
+                            <Label text="SCAN TYPE" style="-fx-font-weight:bold; -fx-font-size:11px; -fx-padding:0 0 4 0;"/>
+                            <HBox spacing="6">
+                                <RadioButton fx:id="scanSYN" text="-sS SYN" selected="true" style="-fx-font-size:11px;"/>
+                                <RadioButton fx:id="scanTCP" text="-sT TCP" style="-fx-font-size:11px;"/>
+                                <RadioButton fx:id="scanUDP" text="-sU UDP" style="-fx-font-size:11px;"/>
+                                <RadioButton fx:id="scanACK" text="-sA ACK" style="-fx-font-size:11px;"/>
+                                <RadioButton fx:id="scanNULL" text="-sN NULL" style="-fx-font-size:11px;"/>
+                                <RadioButton fx:id="scanFIN" text="-sF FIN" style="-fx-font-size:11px;"/>
+                                <RadioButton fx:id="scanXMAS" text="-sX XMAS" style="-fx-font-size:11px;"/>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Ports -->
+                    <VBox styleClass="bg-panel, border-panel" style="-fx-padding:8; -fx-background-radius:6; -fx-border-radius:6; -fx-border-width:1;">
+                        <Label text="PORTS" style="-fx-font-weight:bold; -fx-font-size:11px; -fx-padding:0 0 4 0;"/>
+                        <HBox spacing="6" alignment="CENTER_LEFT">
+                            <RadioButton fx:id="portDefault" text="Default" selected="true" style="-fx-font-size:11px;"/>
+                            <RadioButton fx:id="portTop100" text="Top 100" style="-fx-font-size:11px;"/>
+                            <RadioButton fx:id="portTop1000" text="Top 1000" style="-fx-font-size:11px;"/>
+                            <RadioButton fx:id="portAll" text="All -p-" style="-fx-font-size:11px;"/>
+                            <RadioButton fx:id="portCustom" text="Custom" style="-fx-font-size:11px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="customPorts" promptText="80,443,8080 or 1-1024" prefWidth="180" style="-fx-font-size:11px;"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Collapsible sections in a VBox -->
+                    <VBox spacing="4">
+
+                        <!-- Host Discovery -->
+                        <TitledPane text="Host Discovery" collapsible="true" expanded="false" style="-fx-font-weight:bold; -fx-font-size:11px;">
+                            <VBox spacing="4" style="-fx-padding:6;">
+                                <HBox spacing="10">
+                                    <CheckBox fx:id="skipDiscovery" text="-Pn Skip discovery" style="-fx-font-size:11px;"/>
+                                    <CheckBox fx:id="pingOnly" text="-sn Ping only" style="-fx-font-size:11px;"/>
+                                    <CheckBox fx:id="udpProbe" text="-PU UDP probe" style="-fx-font-size:11px;"/>
+                                </HBox>
+                                <HBox spacing="8">
+                                    <CheckBox fx:id="tcpSynProbe" text="-PS" style="-fx-font-size:11px;"/>
+                                    <TextField fx:id="tcpSynPorts" promptText="SYN ports" prefWidth="100" style="-fx-font-size:11px;"/>
+                                    <CheckBox fx:id="tcpAckProbe" text="-PA" style="-fx-font-size:11px;"/>
+                                    <TextField fx:id="tcpAckPorts" promptText="ACK ports" prefWidth="100" style="-fx-font-size:11px;"/>
+                                </HBox>
+                            </VBox>
+                        </TitledPane>
+
+                        <!-- Service / Version -->
+                        <TitledPane text="Service &amp; Version" collapsible="true" expanded="false" style="-fx-font-weight:bold; -fx-font-size:11px;">
+                            <VBox spacing="4" style="-fx-padding:6;">
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <CheckBox fx:id="versionDetect" text="-sV Version detect" style="-fx-font-size:11px;"/>
+                                    <Label text="Intensity:" style="-fx-font-size:11px;"/>
+                                    <Slider fx:id="versionIntensity" min="0" max="9" value="7" showTickLabels="true" showTickMarks="true" prefWidth="150" style="-fx-font-size:11px;"/>
+                                </HBox>
+                                <CheckBox fx:id="osDetect" text="-O OS detection" style="-fx-font-size:11px;"/>
+                            </VBox>
+                        </TitledPane>
+
+                        <!-- NSE Scripts -->
+                        <TitledPane text="NSE Scripts" collapsible="true" expanded="false" style="-fx-font-weight:bold; -fx-font-size:11px;">
+                            <VBox spacing="4" style="-fx-padding:6;">
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Category:" style="-fx-font-size:11px;"/>
+                                    <ComboBox fx:id="nseCategory" prefWidth="130" style="-fx-font-size:11px;"/>
+                                </HBox>
+                                <TextField fx:id="nseScripts" promptText="Scripts: http-title,ssl-cert" HBox.hgrow="ALWAYS" style="-fx-font-size:11px;"/>
+                                <TextField fx:id="nseArgs" promptText="Args: http.useragent=..." HBox.hgrow="ALWAYS" style="-fx-font-size:11px;"/>
+                            </VBox>
+                        </TitledPane>
+
+                        <!-- Timing -->
+                        <TitledPane text="Timing &amp; Performance" collapsible="true" expanded="false" style="-fx-font-weight:bold; -fx-font-size:11px;">
+                            <VBox spacing="4" style="-fx-padding:6;">
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <Label text="Template:" style="-fx-font-size:11px;"/>
+                                    <RadioButton fx:id="timingT1" text="T1" style="-fx-font-size:11px;"/>
+                                    <RadioButton fx:id="timingT2" text="T2" style="-fx-font-size:11px;"/>
+                                    <RadioButton fx:id="timingT3" text="T3" selected="true" style="-fx-font-size:11px;"/>
+                                    <RadioButton fx:id="timingT4" text="T4" style="-fx-font-size:11px;"/>
+                                    <RadioButton fx:id="timingT5" text="T5" style="-fx-font-size:11px;"/>
+                                </HBox>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Min rate:" style="-fx-font-size:11px;"/>
+                                    <TextField fx:id="minRate" promptText="pkts/s" prefWidth="80" style="-fx-font-size:11px;"/>
+                                    <Label text="Max rate:" style="-fx-font-size:11px;"/>
+                                    <TextField fx:id="maxRate" promptText="pkts/s" prefWidth="80" style="-fx-font-size:11px;"/>
+                                </HBox>
+                            </VBox>
+                        </TitledPane>
+
+                        <!-- Evasion -->
+                        <TitledPane text="Evasion" collapsible="true" expanded="false" style="-fx-font-weight:bold; -fx-font-size:11px;">
+                            <VBox spacing="4" style="-fx-padding:6;">
+                                <CheckBox fx:id="fragmentPackets" text="-f Fragment packets" style="-fx-font-size:11px;"/>
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <CheckBox fx:id="decoy" text="-D Decoy" style="-fx-font-size:11px;"/>
+                                    <TextField fx:id="decoyAddrs" promptText="ME,10.0.0.1" HBox.hgrow="ALWAYS" style="-fx-font-size:11px;"/>
+                                </HBox>
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <CheckBox fx:id="sourcePort" text="--source-port" style="-fx-font-size:11px;"/>
+                                    <TextField fx:id="sourcePortVal" promptText="53" prefWidth="60" style="-fx-font-size:11px;"/>
+                                    <CheckBox fx:id="spoofIp" text="-S Spoof IP" style="-fx-font-size:11px;"/>
+                                    <TextField fx:id="spoofIpVal" promptText="10.0.0.1" prefWidth="100" style="-fx-font-size:11px;"/>
+                                </HBox>
+                            </VBox>
+                        </TitledPane>
+
+                        <!-- Output -->
+                        <TitledPane text="Output Format" collapsible="true" style="-fx-font-weight:bold; -fx-font-size:11px;">
+                            <HBox spacing="12" style="-fx-padding:6;">
+                                <CheckBox fx:id="outputNormal" text="-oN Normal" selected="true" style="-fx-font-size:11px;"/>
+                                <CheckBox fx:id="outputXml" text="-oX XML" style="-fx-font-size:11px;"/>
+                                <CheckBox fx:id="outputGrepable" text="-oG Grepable" style="-fx-font-size:11px;"/>
+                            </HBox>
+                        </TitledPane>
+
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+
+        <!-- ═══ RIGHT: PREVIEW + OUTPUT ═══ -->
+        <SplitPane dividerPositions="0.30" orientation="VERTICAL" VBox.vgrow="ALWAYS">
+
+            <!-- COMMAND PREVIEW -->
+            <VBox VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      style="-fx-padding:6 10; -fx-border-width:0 0 1 0;">
+                    <Label text="COMMAND" style="-fx-font-weight:bold; -fx-font-size:11px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button onAction="#updatePreview" text="Refresh" style="-fx-font-size:10px; -fx-padding:3 8;"/>
+                    <Button onAction="#copyCommand" text="Copy" style="-fx-font-size:10px; -fx-padding:3 8;"/>
+                </HBox>
+                <TextArea fx:id="commandPreview" editable="true" wrapText="true" VBox.vgrow="ALWAYS"
+                          promptText="nmap command will appear here..."
+                          style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:12px;"/>
+            </VBox>
+
+            <!-- TERMINAL OUTPUT -->
+            <VBox VBox.vgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="8"
+                      style="-fx-padding:6 10; -fx-border-width:0 0 1 0; -fx-background-color:#282a36;">
+                    <Label text="OUTPUT" style="-fx-font-weight:bold; -fx-font-size:11px; -fx-text-fill:#50fa7b;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="scanStatus" text="" style="-fx-font-size:10px; -fx-text-fill:#f8f8f2;"/>
+                    <Button onAction="#runScan" text="▶ Execute" style="-fx-font-size:11px; -fx-padding:4 16; -fx-background-color:#28a745; -fx-text-fill:white; -fx-cursor:hand;"/>
+                    <Button onAction="#stopScan" text="■ Stop" style="-fx-font-size:11px; -fx-padding:4 12; -fx-background-color:#dc3545; -fx-text-fill:white; -fx-cursor:hand;"/>
+                    <Button onAction="#copyOutput" text="Copy" style="-fx-font-size:10px; -fx-padding:3 8; -fx-text-fill:white;"/>
+                </HBox>
+                <TextArea fx:id="terminalOutput" editable="false" wrapText="true" VBox.vgrow="ALWAYS"
+                          promptText="Scan output will appear here..."
+                          style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:11px; -fx-control-inner-background:#1e1e1e; -fx-text-fill:#d4d4d4;"/>
+            </VBox>
+
+        </SplitPane>
+
+    </SplitPane>
+
+    <!-- ═══ HISTORY BAR ═══ -->
+    <HBox alignment="CENTER_LEFT" spacing="8"
+          style="-fx-padding:6 14; -fx-border-width:1 0 0 0;">
+        <Label text="HISTORY" style="-fx-font-weight:bold; -fx-font-size:11px;"/>
+        <Separator orientation="VERTICAL" prefHeight="14"/>
+        <ListView fx:id="historyList" prefHeight="60" HBox.hgrow="ALWAYS"
+                  style="-fx-font-size:10px; -fx-font-family:'Consolas','Monospace';"/>
+        <Button onAction="#clearHistory" text="Clear" style="-fx-font-size:10px; -fx-padding:3 8;"/>
+    </HBox>
+
+</VBox>

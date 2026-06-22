@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.wagyu.ui.controllers.ScopeController"
+      style="-fx-font-family:'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -fx-font-size:13px;">
+
+    <!-- ═══ HEADER BAR ═══ -->
+    <HBox alignment="CENTER_LEFT" spacing="10"
+          style="-fx-padding:10 14; -fx-border-width:0 0 1 0;">
+        <Label text="SCOPE" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+        <Separator orientation="VERTICAL" prefHeight="20"/>
+        <Label text="Paste program scope → Parse → Manage assets" style="-fx-font-size:11px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#importScope" text="Import" style="-fx-font-size:11px; -fx-padding:4 12;"/>
+        <Button onAction="#exportScope" text="Export All" style="-fx-font-size:11px; -fx-padding:4 12;"/>
+    </HBox>
+
+    <!-- ═══ MAIN BODY ═══ -->
+    <SplitPane dividerPositions="0.40" VBox.vgrow="ALWAYS">
+
+        <!-- ── LEFT: INPUT + TABLE ── -->
+        <VBox VBox.vgrow="ALWAYS">
+
+            <!-- Input header -->
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                  style="-fx-padding:8 14; -fx-border-width:0 0 1 0;">
+                <Label text="SCOPE INPUT" style="-fx-font-weight:bold; -fx-font-size:12px;"/>
+                <Label text="(HackerOne, Bugcrowd, Intigriti)" style="-fx-font-size:10px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#parseScope" text="Parse"
+                        style="-fx-font-size:11px; -fx-padding:4 14; -fx-background-color:#28a745; -fx-text-fill:white; -fx-cursor:hand;"/>
+                <Button onAction="#clearScope" text="Clear" style="-fx-font-size:11px; -fx-padding:4 10;"/>
+            </HBox>
+
+            <!-- Text input -->
+            <TextArea fx:id="scopeInput"
+                      promptText="Paste scope here...&#10;Examples:&#10;  *.example.com&#10;  192.168.1.0/24&#10;  https://api.example.com&#10;  app.example.com (mobile)"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-font-family:'Consolas','Monospace'; -fx-font-size:12px;"/>
+
+            <!-- Table header -->
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                  style="-fx-padding:6 14; -fx-border-width:1 0 0 0;">
+                <Label text="ASSETS" style="-fx-font-weight:bold; -fx-font-size:12px;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <CheckBox fx:id="selectAllCheckbox" text="Select All" onAction="#toggleAllTestable"
+                          style="-fx-font-size:11px;"/>
+            </HBox>
+
+            <!-- Scope table -->
+            <TableView fx:id="scopeTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colTestable" text="✓" prefWidth="40" minWidth="40"/>
+                    <TableColumn fx:id="colAsset" text="Asset" prefWidth="220" minWidth="150"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="100" minWidth="80"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="110" minWidth="80"/>
+                    <TableColumn fx:id="colNotes" text="Notes" prefWidth="200" minWidth="120"/>
+                </columns>
+                <placeholder>
+                    <Label text="No scope data. Paste text and click Parse."
+                           style="-fx-font-size:13px;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- ── RIGHT: SUMMARY + ACTIONS ── -->
+        <VBox style="-fx-padding:0;">
+
+            <!-- Summary cards -->
+            <HBox alignment="CENTER" spacing="12"
+                  style="-fx-padding:16 14;">
+                <VBox alignment="CENTER" spacing="2" styleClass="summary-card, card-in-scope">
+                    <Label text="In-Scope" styleClass="card-title"/>
+                    <Label fx:id="inScopeCount" text="0" styleClass="card-value, val-in-scope"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="2" styleClass="summary-card, card-out-scope">
+                    <Label text="Out-of-Scope" styleClass="card-title"/>
+                    <Label fx:id="outOfScopeCount" text="0" styleClass="card-value, val-out-scope"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="2" styleClass="summary-card, card-total">
+                    <Label text="Total" styleClass="card-title"/>
+                    <Label fx:id="totalAssets" text="0" styleClass="card-value, val-total"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="2" styleClass="summary-card, card-testable">
+                    <Label text="Testable" styleClass="card-title"/>
+                    <Label fx:id="testableCount" text="0" styleClass="card-value, val-testable"/>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Subfinder section -->
+            <VBox style="-fx-padding:14;">
+                <Label text="SUBDOMAIN DISCOVERY" style="-fx-font-weight:bold; -fx-font-size:12px; -fx-padding:0 0 8 0;"/>
+                <Label text="Runs subfinder on in-scope domains to find additional subdomains."
+                       style="-fx-font-size:11px; -fx-text-fill:#f8f8f2; -fx-padding:0 0 10 0;"/>
+                <Button onAction="#runSubfinder" text="Run Subfinder"
+                        maxWidth="1.7976931348623157E308"
+                        style="-fx-font-size:12px; -fx-padding:8 16; -fx-background-color:#0056b3; -fx-text-fill:white; -fx-cursor:hand;"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- Export section -->
+            <VBox style="-fx-padding:14;">
+                <Label text="EXPORT" style="-fx-font-weight:bold; -fx-font-size:12px; -fx-padding:0 0 8 0;"/>
+                <HBox spacing="8">
+                    <Button onAction="#exportInScope" text="In-Scope Only" maxWidth="1.7976931348623157E308"
+                            style="-fx-font-size:11px; -fx-padding:6 12;"/>
+                    <Button onAction="#exportOutOfScope" text="Out-of-Scope Only" maxWidth="1.7976931348623157E308"
+                            style="-fx-font-size:11px; -fx-padding:6 12;"/>
+                </HBox>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Status -->
+            <HBox alignment="CENTER_LEFT" spacing="8"
+                  style="-fx-padding:8 14; -fx-border-width:1 0 0 0;">
+                <Label fx:id="statusLabel" text="Ready" style="-fx-font-size:11px;"/>
+                <ProgressBar fx:id="progressBar" prefWidth="120" visible="false"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="toolStatusLabel" text="" style="-fx-font-size:10px;"/>
+            </HBox>
+        </VBox>
+
+    </SplitPane>
+
+</VBox>

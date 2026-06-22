@@ -2,7 +2,7 @@
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROXY_PORT=8081
+PROXY_PORT=8085
 LOG_DIR="$SCRIPT_DIR/.dev-logs"
 mkdir -p "$LOG_DIR"
 
@@ -35,35 +35,17 @@ echo "Iniciando Wagyu Suite UI (porta proxy: $PROXY_PORT)..."
 cd "$SCRIPT_DIR/wagyu-ui"
 
 # Força a porta no MainController modificando o default antes de rodar
-sed -i 's/text="8080"/text="8081"/' src/main/resources/fxml/MainView.fxml || true
+sed -i -E "s/fx:id=\\"proxyPort\\" text=\\"[0-9]+\\"/fx:id=\\"proxyPort\\" text=\\"$PROXY_PORT\\"/" src/main/resources/fxml/MainView.fxml || true
 
 mvn org.openjfx:javafx-maven-plugin:0.0.8:run --no-transfer-progress \
     > "$LOG_DIR/wagyu-ui.log" 2>&1 &
 WAGYU_PID=$!
 echo "Wagyu iniciado com PID: $WAGYU_PID"
 
-# ── Subir Browser (Google Chrome Embutido) ──────────────────
-echo "Iniciando Google Chrome com perfil temporário para testes..."
-CHROME_PROFILE_DIR="/tmp/wagyu-chrome-profile"
-rm -rf "$CHROME_PROFILE_DIR"
-mkdir -p "$CHROME_PROFILE_DIR"
-
-google-chrome \
-    --user-data-dir="$CHROME_PROFILE_DIR" \
-    --proxy-server="http://127.0.0.1:$PROXY_PORT" \
-    --ignore-certificate-errors \
-    --ignore-certificate-errors-spki-list \
-    --no-first-run \
-    --no-default-browser-check \
-    --disable-web-security \
-    "http://github.com" &
-BROWSER_PID=$!
-
 echo "=================================================="
-echo "Wagyu Suite e Chrome iniciados."
-echo "Feche o Wagyu ou o Chrome para encerrar o script."
+echo "Wagyu Suite iniciado."
+echo "Feche o Wagyu para encerrar o script."
 echo "=================================================="
 
-# ── Aguardar processos ──────────────────────────────────────
+# ── Aguardar processo Wagyu ─────────────────────────────────
 wait $WAGYU_PID
-wait $BROWSER_PID

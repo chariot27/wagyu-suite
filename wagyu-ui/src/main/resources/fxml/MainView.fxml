@@ -21,7 +21,7 @@
 
         <!-- Port -->
         <Label text="Port:" style=" -fx-font-size:12px;"/>
-        <TextField fx:id="proxyPort" text="8081" prefWidth="66" prefHeight="28"
+        <TextField fx:id="proxyPort" text="8085" prefWidth="66" prefHeight="28"
                    style=" 
                            -fx-border-width:1;
                           -fx-border-radius:4; -fx-background-radius:4;
@@ -65,30 +65,10 @@
 
         <Separator orientation="VERTICAL" prefHeight="22"/>
 
-        <!-- Target -->
-        <Label text="Target:" style=" -fx-font-size:12px;"/>
-        <TextField fx:id="targetUrl" text="" promptText="http://target.com" prefHeight="28"
-                   HBox.hgrow="ALWAYS"
-                   style=" 
-                           -fx-border-width:1;
-                          -fx-border-radius:4; -fx-background-radius:4;
-                          -fx-font-size:12px; -fx-padding:3 8;"/>
-        <Button onAction="#setTarget"
-                style="
-                        -fx-border-width:1;
-                       -fx-border-radius:4; -fx-background-radius:4;
-                       -fx-padding:0 10; -fx-cursor:hand;">
-            <graphic><Label text="Set" style=" -fx-font-size:12px;"/></graphic>
-        </Button>
+
 
         <Region HBox.hgrow="ALWAYS" minWidth="8"/>
 
-        <!-- Theme Toggle -->
-        <Button text="🌙 Theme" onAction="#toggleTheme"
-                style=" 
-                        -fx-border-width:1;
-                       -fx-border-radius:4; -fx-background-radius:4;
-                       -fx-padding:0 10; -fx-cursor:hand;"/>
 
         <!-- Status pill -->
         <Label fx:id="statusPill" text="● STOPPED"
@@ -115,6 +95,7 @@
         <Tab text="Intruder">
             <fx:include source="IntruderView.fxml"/>
         </Tab>
+
     </TabPane>
 
     <!-- ═══════════════ STATUS BAR ═══════════════ -->

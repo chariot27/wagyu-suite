@@ -266,7 +266,7 @@ public class ProxyController {
         }
         reqStr.append("\n");
         if (req.getBody() != null) {
-            reqStr.append(new String(req.getBody(), java.nio.charset.StandardCharsets.UTF_8));
+            reqStr.append(req.getBodyAsString());
         }
         return reqStr.toString();
     }
