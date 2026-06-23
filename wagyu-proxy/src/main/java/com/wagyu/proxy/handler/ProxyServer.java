@@ -24,6 +24,7 @@ public class ProxyServer {
     private final InterceptManager interceptManager;
     private final Executor proxyExecutor;
     private final com.wagyu.core.proxy.CertificateManager certificateManager;
+    private final com.wagyu.core.proxy.UpstreamProxyManager upstreamProxyManager;
     private EventLoopGroup bossGroup;
     private EventLoopGroup workerGroup;
     private Channel serverChannel;
@@ -33,10 +34,16 @@ public class ProxyServer {
 
     public ProxyServer(InterceptManager interceptManager,
                        @org.springframework.beans.factory.annotation.Qualifier("proxyExecutor") Executor proxyExecutor,
-                       com.wagyu.core.proxy.CertificateManager certificateManager) {
+                       com.wagyu.core.proxy.CertificateManager certificateManager,
+                       com.wagyu.core.proxy.UpstreamProxyManager upstreamProxyManager) {
         this.interceptManager = interceptManager;
         this.proxyExecutor = proxyExecutor;
         this.certificateManager = certificateManager;
+        this.upstreamProxyManager = upstreamProxyManager;
+    }
+
+    public com.wagyu.core.proxy.UpstreamProxyManager getUpstreamProxyManager() {
+        return upstreamProxyManager;
     }
 
     public void start(int port) throws InterruptedException {

@@ -148,7 +148,7 @@ public class ProxyHandler extends SimpleChannelInboundHandler<FullHttpRequest> {
                 logger.info("Forwarding {} {} → {}", transaction.getRequest().getMethod().getName(),
                         uri, targetUrl);
 
-                HttpURLConnection conn = (HttpURLConnection) targetUrl.openConnection();
+                HttpURLConnection conn = (HttpURLConnection) targetUrl.openConnection(proxyServer.getUpstreamProxyManager().getProxy());
                 conn.setRequestMethod(transaction.getRequest().getMethod().getName());
                 conn.setConnectTimeout(10_000);
                 conn.setReadTimeout(30_000);

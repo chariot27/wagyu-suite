@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.wagyu.ui.controllers.UpstreamProxyController"
+      spacing="14" style="-fx-padding:14;">
+    
+    <Label text="Upstream Proxy Settings" style="-fx-font-size:16px; -fx-font-weight:bold;"/>
+    
+    <Label text="Configure an upstream proxy (e.g. another proxy or VPN) to forward all Wagyu traffic through it." wrapText="true"/>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <CheckBox fx:id="chkEnableProxy" text="Enable Upstream Proxy" />
+    </HBox>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Host:" prefWidth="50" />
+        <TextField fx:id="txtProxyHost" promptText="127.0.0.1" prefWidth="200" />
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Port:" prefWidth="50" />
+        <TextField fx:id="txtProxyPort" promptText="8080" prefWidth="100" />
+    </HBox>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Save Settings" onAction="#saveSettings" style="-fx-font-weight:bold; -fx-padding: 5 15;" />
+        <Label fx:id="lblStatus" text="" style="-fx-text-fill: #3ddc84;"/>
+    </HBox>
+
+</VBox>

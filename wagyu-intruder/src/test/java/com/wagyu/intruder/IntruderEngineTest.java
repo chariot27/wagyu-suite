@@ -24,7 +24,7 @@ class IntruderEngineTest {
     @BeforeEach
     void setUp() {
         executor = Executors.newFixedThreadPool(5);
-        engine = new IntruderEngine(executor);
+        engine = new IntruderEngine(executor, new com.wagyu.core.proxy.UpstreamProxyManager());
     }
 
     @Test

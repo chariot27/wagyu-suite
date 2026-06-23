@@ -30,10 +30,13 @@ public class IntruderEngine {
     private static final Logger logger = LoggerFactory.getLogger(IntruderEngine.class);
 
     private final Executor intruderExecutor;
+    private final com.wagyu.core.proxy.UpstreamProxyManager upstreamProxyManager;
     private final ConcurrentMap<String, AttackState> activeAttacks = new ConcurrentHashMap<>();
 
-    public IntruderEngine(@org.springframework.beans.factory.annotation.Qualifier("intruderExecutor") Executor intruderExecutor) {
+    public IntruderEngine(@org.springframework.beans.factory.annotation.Qualifier("intruderExecutor") Executor intruderExecutor,
+                          com.wagyu.core.proxy.UpstreamProxyManager upstreamProxyManager) {
         this.intruderExecutor = intruderExecutor;
+        this.upstreamProxyManager = upstreamProxyManager;
     }
 
     public CompletableFuture<AttackResult> startAttack(AttackConfig config) {
@@ -226,7 +229,7 @@ public class IntruderEngine {
                 }
             }
 
-            HttpURLConnection conn = (HttpURLConnection) targetUrl.openConnection();
+            HttpURLConnection conn = (HttpURLConnection) targetUrl.openConnection(upstreamProxyManager.getProxy());
             conn.setRequestMethod(request.getMethod().getName());
             conn.setConnectTimeout(10_000);
             conn.setReadTimeout(30_000);

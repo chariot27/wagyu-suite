@@ -95,7 +95,9 @@
         <Tab text="Intruder">
             <fx:include source="IntruderView.fxml"/>
         </Tab>
-
+        <Tab text="Settings">
+            <fx:include source="UpstreamProxyView.fxml"/>
+        </Tab>
     </TabPane>
 
     <!-- ═══════════════ STATUS BAR ═══════════════ -->
